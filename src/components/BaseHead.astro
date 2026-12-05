@@ -84,12 +84,16 @@ function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', ${JSON.stringify(CONSENT_DEFAULTS)});`;
 const gaConfig = `gtag('js', new Date());
 gtag('config', '${GA_TAG_ID}', { anonymize_ip: true });`;
+const WEBSITE_ID = `${siteUrl}#website`;
+const PRACTICE_ID = `${siteUrl}#practice`;
+const PERSON_ID = `${siteUrl}#curator`;
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@graph": [
 		{
 			// The site itself is the resource; the practice sits behind it.
 			"@type": "WebSite",
+			"@id": WEBSITE_ID,
 			name: SITE_TITLE,
 			description: SITE_DESCRIPTION,
 			url: siteUrl,
@@ -100,31 +104,34 @@ const jsonLd = {
 				{ "@type": "Thing", name: "Medicolegal law" },
 				{ "@type": "Thing", name: "Expert evidence" },
 			],
-			author: { "@type": "Person", name: PRACTITIONER.name },
+			author: { "@id": PERSON_ID },
+			publisher: { "@id": PRACTICE_ID },
 		},
 		{
 			"@type": "MedicalBusiness",
+			"@id": PRACTICE_ID,
 			name: `${SITE_TITLE} — practice`,
 			description:
 				"Independent radiological opinions for solicitors, barristers and insurers, provided by the curator of this resource.",
 			url: siteUrl,
-			sameAs: [siteUrl],
-			address: {
-				"@type": "PostalAddress",
-				streetAddress: PRACTITIONER.address,
-				addressLocality: "London",
-				addressCountry: "GB",
-			},
+			areaServed: ["Oxford", "Basingstoke", "Winchester", "United Kingdom"].map((name) => ({
+				"@type": "Place",
+				name,
+			})),
+			founder: { "@id": PERSON_ID },
 			telephone: PRACTITIONER.phone,
 			email: PRACTITIONER.email,
 			medicalSpecialty: "Radiology",
 		},
 		{
 			"@type": "Person",
+			"@id": PERSON_ID,
 			name: PRACTITIONER.name,
 			jobTitle: "Consultant Radiologist",
-			worksFor: { "@type": "MedicalBusiness", name: `${SITE_TITLE} — practice` },
-			url: siteUrl,
+			image: new URL(PRACTITIONER.photo, site).href,
+			knowsAbout: ["Radiology", "Medicolegal law", "Expert evidence", "Interventional radiology"],
+			worksFor: { "@id": PRACTICE_ID },
+			url: new URL("/about/", site).href,
 		},
 		// Commentary posts also carry BlogPosting data (E-E-A-T signals for a
 		// professional resource: named author, dates, subject area).
@@ -141,8 +148,9 @@ const jsonLd = {
 						url: canonical.href,
 						mainEntityOfPage: { "@type": "WebPage", "@id": canonical.href },
 						image: socialImage.href,
-						author: { "@type": "Person", name: PRACTITIONER.name },
-						publisher: { "@type": "Person", name: PRACTITIONER.name },
+						author: { "@id": PERSON_ID },
+						publisher: { "@id": PRACTICE_ID },
+						isPartOf: { "@id": WEBSITE_ID },
 					},
 				]
 			: []),
@@ -191,7 +199,10 @@ const jsonLd = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical.href} />
 <meta property="og:image" content={socialImage.href} />
-<meta property="og:image:alt" content={title} />
+<meta property="og:image:alt" content={`Preview image for ${title}`} />
+<meta name="twitter:image:alt" content={`Preview image for ${title}`} />
+<meta name="author" content={PRACTITIONER.name} />
+<link rel="alternate" hreflang="en-GB" href={canonical.href} />
 {image === DEFAULT_SOCIAL_IMAGE && <meta property="og:image:width" content="1200" />}
 {image === DEFAULT_SOCIAL_IMAGE && <meta property="og:image:height" content="630" />}
 {article && <meta property="article:published_time" content={article.datePublished} />}

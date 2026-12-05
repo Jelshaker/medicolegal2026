@@ -45,6 +45,11 @@ interface Props {
 const { post } = Astro.props as Props;
 const { Content } = await post.render();
 const readMinutes = readingTime(post.body);
+const nonUkRegion = post.data.tags.includes('Over the pond')
+    ? 'United States'
+    : post.data.tags.includes('Europe')
+      ? 'European'
+      : null;
 ---
 
 <BaseLayout
@@ -57,7 +62,13 @@ const readMinutes = readingTime(post.body);
             ? isoDate(post.data.updatedDate)
             : undefined,
         section: categoryLabel(post.data.category),
+        keywords: post.data.tags,
     }}
+    breadcrumbs={[
+        { name: 'Home', href: '/' },
+        { name: 'Recent developments', href: '/recent-developments/' },
+        { name: post.data.title, href: `/recent-developments/${post.slug}/` },
+    ]}
 >
     <PageHero
         heroImage={PAGE_HERO_IMAGES['/recent-developments'] || undefined}
@@ -119,6 +130,13 @@ const readMinutes = readingTime(post.body);
     <article class="bg-white py-12">
         <div class="container-page">
             <div class="doc">
+                {nonUkRegion && (
+                    <p class="mb-6 border-l-4 border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                        <strong>Comparative note.</strong> This {nonUkRegion} decision is not binding in
+                        England and Wales. It is included for comparison only; the law of England and
+                        Wales governs this resource.
+                    </p>
+                )}
                 {post.data.keyTakeaways?.length > 0 && (
                     <aside
                         class="divider-strong pt-4"

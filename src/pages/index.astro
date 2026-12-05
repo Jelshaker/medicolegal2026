@@ -17,15 +17,18 @@ const radiologyLegislationTitle = "Radiology Legislation";
 const radiologyCaseLawTitle = "Radiology Legal Cases";
 const importantNewCasesTitle = "Recent Developments";
 
-const allPosts = (await getCollection("recent-developments")).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const allPosts = (await getCollection("recent-developments"))
+  .filter(
+    (post) =>
+      !post.data.tags.includes("Over the pond") && !post.data.tags.includes("Europe"),
+  )
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const categoryLabel = (id: string) =>
   BLOG_CATEGORIES.find((c) => c.id === id)?.label ?? id;
 ---
 
 <BaseLayout
-  title={`${SITE_TITLE} — ${SITE_TAGLINE}`}
+  title={SITE_TITLE}
   description={SITE_DESCRIPTION}
 >
   <!-- Masthead -->
@@ -51,7 +54,7 @@ const categoryLabel = (id: string) =>
     <div class="container-page doc">
       <div class="sec">
         <p class="meta-label">A brief explainer why this website exists</p>
-        <h1 class="sec-title-lg">Why does Radiology Law exist?</h1>
+        <h2 class="sec-title-lg">Why does Radiology Law exist?</h2>
         <p class="para">
           I am a practising radiologist with a master's degree in Healthcare
           Ethics and Law, a combination which has given me a deep interest in

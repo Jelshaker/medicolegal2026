@@ -105,8 +105,24 @@ function normalizeCategory(category: string): string {
     return category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-const allPosts = (await getCollection('recent-developments')).sort(
+const allCollectionPosts = (await getCollection('recent-developments')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+// UK law is the primary subject; US and European decisions are kept in
+// separate, clearly labelled comparative sections below the UK commentary.
+const allPosts = allCollectionPosts.filter(
+    (post) =>
+        !post.data.tags.includes('Over the pond') &&
+        !post.data.tags.includes('Europe')
+);
+
+const europePosts = allCollectionPosts.filter((post) =>
+    post.data.tags.includes('Europe')
+);
+
+const overThePondPosts = allCollectionPosts.filter((post) =>
+    post.data.tags.includes('Over the pond')
 );
 
 const usedCategories = Object.entries(categories);
@@ -127,12 +143,14 @@ const usedCategories = Object.entries(categories);
     <PageIntro
         eyebrow="Recent developments"
         paragraphs={[
-            'Short commentary on cases, professional standards and clinical issues with direct relevance to radiologists and legal practitioners.',
+            'Short commentary on cases, professional standards and clinical issues with direct relevance to radiologists and legal practitioners. The law of England and Wales is the primary focus; US and European decisions appear separately, for comparison only.',
             'Each article identifies the radiological issue, the applicable legal or professional principle and its practical significance.'
         ]}
         contents={[
             { href: '#latest-commentary', label: 'Latest commentary' },
             { href: '#browse-by-subject', label: 'Browse by subject' },
+            { href: '#over-the-pond', label: 'Over the pond (US)' },
+            { href: '#europe', label: 'Europe' },
         ]}
         audience="For radiologists, solicitors, barristers, insurers and expert witnesses."
         reviewed="October 2026"
@@ -269,6 +287,85 @@ const usedCategories = Object.entries(categories);
             </div>
         </div>
     </section>
+
+    <section id="over-the-pond" class="section-white border-t border-slate-200 scroll-mt-24">
+        <div class="container-page doc">
+            <div class="sec">
+                <p class="meta-label">Over the pond</p>
+                <h2 class="sec-title">Notable US verdicts (for context only)</h2>
+                <p class="para-sm text-slate-600">
+                    UK law governs this resource, and US decisions are not binding in the UK. These
+                    brief notes summarise high-profile US verdicts as a point of interest where
+                    the underlying radiological risks—whole-image review, fatigue, and closed-loop
+                    communication—are equally relevant to UK practice.
+                </p>
+
+                <div class="mt-6 divide-y divide-slate-200 border-t border-slate-200">
+                    {overThePondPosts.map((post) => (
+                        <article class="py-4">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <h3 class="font-serif text-base font-bold text-slate-900">
+                                    <a href={`/recent-developments/${post.slug}`} class="hover:underline">
+                                        {post.data.title}
+                                    </a>
+                                </h3>
+                                <time
+                                    class="text-xs text-muted-light"
+                                    datetime={post.data.pubDate.toISOString()}
+                                >
+                                    {formatDateShort(post.data.pubDate)}
+                                </time>
+                            </div>
+                            <p class="para-sm mt-1 text-slate-600">{post.data.description}</p>
+                            <p class="mt-2 text-sm">
+                                <a href={`/recent-developments/${post.slug}`}>Read summary &amp; references →</a>
+                            </p>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {europePosts.length > 0 && (
+        <section id="europe" class="section-white border-t border-slate-200 scroll-mt-24">
+            <div class="container-page doc">
+                <div class="sec">
+                    <p class="meta-label">Europe</p>
+                    <h2 class="sec-title">European decisions of radiological interest (for comparison only)</h2>
+                    <p class="para-sm text-slate-600">
+                        Decisions of the European Court of Human Rights and of courts elsewhere in
+                        Europe are not binding in England and Wales. They are included where they
+                        bear on issues such as causation, expert evidence or professional standards.
+                    </p>
+
+                    <div class="mt-6 divide-y divide-slate-200 border-t border-slate-200">
+                        {europePosts.map((post) => (
+                            <article class="py-4">
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="font-serif text-base font-bold text-slate-900">
+                                        <a href={`/recent-developments/${post.slug}`} class="hover:underline">
+                                            {post.data.title}
+                                        </a>
+                                    </h3>
+                                    <time
+                                        class="text-xs text-muted-light"
+                                        datetime={post.data.pubDate.toISOString()}
+                                    >
+                                        {formatDateShort(post.data.pubDate)}
+                                    </time>
+                                </div>
+                                <p class="para-sm mt-1 text-slate-600">{post.data.description}</p>
+                                <p class="mt-2 text-sm">
+                                    <a href={`/recent-developments/${post.slug}`}>Read summary &amp; references →</a>
+                                </p>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    )}
 </BaseLayout>
 
 <script>

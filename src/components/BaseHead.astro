@@ -7,7 +7,7 @@ import {
 	SITE_TITLE,
 	SITE_URL,
 } from "../consts";
-import type { ArticleMeta } from "../lib/seo";
+import type { ArticleMeta, BreadcrumbItem, FaqItem } from "../lib/seo";
 import { CONSENT_DEFAULTS } from "../lib/consent";
 import { GA_TAG_ID, GTM_ID, GOOGLE_TAGS_ENABLED, gtmLoader } from "../lib/google-tags";
 
@@ -22,6 +22,10 @@ interface Props {
 	noindex?: boolean;
 	/** Adds `article:` meta tags and a `BlogPosting` JSON-LD node. */
 	article?: ArticleMeta;
+	/** Optional breadcrumb trail emitted as a `BreadcrumbList` JSON-LD node. */
+	breadcrumbs?: BreadcrumbItem[];
+	/** Optional FAQ items emitted as a `FAQPage` JSON-LD node. */
+	faqs?: FaqItem[];
 }
 
 const {
@@ -31,6 +35,8 @@ const {
 	image = DEFAULT_SOCIAL_IMAGE,
 	noindex = false,
 	article,
+	breadcrumbs,
+	faqs,
 } = Astro.props as Props;
 
 // `Astro.site` is set from `site` in astro.config.mjs (which reads
@@ -114,22 +120,30 @@ const jsonLd = {
 			description:
 				"Independent radiological opinions for solicitors, barristers and insurers, provided by the curator of this resource.",
 			url: siteUrl,
-			areaServed: ["Oxford", "Basingstoke", "Winchester", "United Kingdom"].map((name) => ({
-				"@type": "Place",
-				name,
-			})),
 			founder: { "@id": PERSON_ID },
 			telephone: PRACTITIONER.phone,
 			email: PRACTITIONER.email,
 			medicalSpecialty: "Radiology",
+			areaServed: { "@type": "Country", name: "United Kingdom" },
 		},
 		{
 			"@type": "Person",
 			"@id": PERSON_ID,
-			name: PRACTITIONER.name,
-			jobTitle: "Consultant Radiologist",
+			name: PRACTITIONER.shortName,
 			image: new URL(PRACTITIONER.photo, site).href,
-			knowsAbout: ["Radiology", "Medicolegal law", "Expert evidence", "Interventional radiology"],
+			honorificSuffix: "MBChB MD FRCR LLM",
+			jobTitle: PRACTITIONER.title,
+			memberOf: {
+				"@type": "Organization",
+				name: "Royal College of Radiologists",
+			},
+			knowsAbout: [
+				"Diagnostic Radiology",
+				"Interventional Radiology",
+				"UK Clinical Negligence Law",
+				"IR(ME)R 2017",
+				"Radiological Expert Witness Evidence",
+			],
 			worksFor: { "@id": PRACTICE_ID },
 			url: new URL("/about/", site).href,
 		},
@@ -144,6 +158,7 @@ const jsonLd = {
 						datePublished: article.datePublished,
 						...(article.dateModified ? { dateModified: article.dateModified } : {}),
 						...(article.section ? { articleSection: article.section } : {}),
+						...(article.keywords?.length ? { keywords: article.keywords.join(", ") } : {}),
 						inLanguage: "en-GB",
 						url: canonical.href,
 						mainEntityOfPage: { "@type": "WebPage", "@id": canonical.href },
@@ -151,6 +166,34 @@ const jsonLd = {
 						author: { "@id": PERSON_ID },
 						publisher: { "@id": PRACTICE_ID },
 						isPartOf: { "@id": WEBSITE_ID },
+					},
+				]
+			: []),
+		...(breadcrumbs && breadcrumbs.length > 0
+			? [
+					{
+						"@type": "BreadcrumbList",
+						itemListElement: breadcrumbs.map((crumb, index) => ({
+							"@type": "ListItem",
+							position: index + 1,
+							name: crumb.name,
+							item: new URL(crumb.href, site).href,
+						})),
+					},
+				]
+			: []),
+		...(faqs && faqs.length > 0
+			? [
+					{
+						"@type": "FAQPage",
+						mainEntity: faqs.map((faq) => ({
+							"@type": "Question",
+							name: faq.question,
+							acceptedAnswer: {
+								"@type": "Answer",
+								text: faq.answer,
+							},
+						})),
 					},
 				]
 			: []),
@@ -171,6 +214,7 @@ const jsonLd = {
 <meta name="theme-color" content="#ffffff" />
 <link rel="canonical" href={canonical.href} />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} — Recent Developments`} href="/rss.xml" />
 
 {/* Crawling. Every page is indexable except the `/login` access screen, which
      `src/pages/robots.txt.ts` disallows and which carries a `noindex` meta tag. */}

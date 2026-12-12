@@ -140,35 +140,34 @@ const { id, index, eyebrow, title, titleHref, lead, fields, note, accent = "#94a
 }
 @media (min-width: 768px) {
 	.law-fields {
-		grid-template-columns: 1fr 1fr;
-		gap: 1.5rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1.5rem;
+		row-gap: 0;
 	}
 }
 
 /* --- --- */
 .law-field {
-	padding: 1.125rem 0;
-}
-/* Add a horizontal divider between fields on mobile, but not the last one */
-.law-field:not(:last-child) {
+	padding: 1rem 0;
 	border-bottom: 1px solid var(--color-border);
 }
-/* On desktop, the grid gaps replace borders, so only horizontal dividers */
+.law-field:last-child {
+	border-bottom: none;
+}
 @media (min-width: 768px) {
-	.law-field {
-		padding: 0;
-	}
 	.law-field:nth-child(odd) {
 		border-right: 1px solid var(--color-border);
-		padding-right: 1.25rem;
+		padding-right: 1.5rem;
 	}
-	.law-field:nth-child(2) {
-		border-bottom: 1px solid var(--color-border);
+	.law-field:nth-last-child(2):nth-child(odd) {
+		border-bottom: none;
 	}
-	.law-field:nth-child(3) {
-		border-bottom: 1px solid var(--color-border);
+	.law-field:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+		border-right: none;
+		padding-right: 0;
+		border-bottom: none;
 	}
-	/* last column gets no right border */
 }
 
 /* --- --- */

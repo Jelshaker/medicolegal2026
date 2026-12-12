@@ -470,24 +470,42 @@ html.dark {
 		border-top: 1px solid var(--color-border);
 	}
 
-	/* Two-column entries: title left, detail right — inline, compact,
-	   and easy to scan. Scoped to parts so other pages keep their stack. */
+	/* Two-column entries on desktop, single-column stack on mobile.
+	   Fixed left column aligns every row vertically; explicit column
+	   placement keeps multi-paragraph / list entries in column 2. */
 	.part-bg .entry {
 		display: grid;
-		grid-template-columns: max-content 1fr;
-		column-gap: 1.5rem;
-		row-gap: 0.25rem;
+		grid-template-columns: 1fr;
+		row-gap: 0;
 		align-items: start;
-		padding-block: 0.875rem;
+		padding-block: 1rem;
 	}
-	.part-bg .entry-title {
-		margin: 0;
+	.part-bg .entry > .entry-title {
+		margin: 0 0 0.5rem 0;
 		font-size: 1rem;
+		line-height: 1.4;
 	}
-	.part-bg .entry > .para-sm,
-	.part-bg .entry > .list {
-		margin: 0;
+	.part-bg .entry > :not(.entry-title) {
+		margin-top: 0;
 		padding-inline-start: 0;
+		min-width: 0;
+	}
+	.part-bg .entry > :not(.entry-title) + :not(.entry-title) {
+		margin-top: 0.625rem;
+	}
+	@media (min-width: 768px) {
+		.part-bg .entry {
+			grid-template-columns: 15rem minmax(0, 1fr);
+			column-gap: 2rem;
+		}
+		.part-bg .entry > .entry-title {
+			grid-column: 1;
+			grid-row: 1 / span 8;
+			margin: 0;
+		}
+		.part-bg .entry > :not(.entry-title) {
+			grid-column: 2;
+		}
 	}
 
 	/* Tighter spacing between entries inside a part. */
@@ -798,6 +816,10 @@ html.dark {
 		text-transform: uppercase;
 		letter-spacing: 0.12em;
 		color: var(--color-muted);
+		overflow-wrap: break-word;
+	}
+	.table thead th {
+		border-bottom: 1px solid var(--color-border-strong);
 	}
 	/* A row heading (the label column of a definition-style table). */
 	.table th[scope="row"] {
@@ -810,7 +832,17 @@ html.dark {
 		vertical-align: top;
 		font-family: var(--font-serif);
 		font-size: 0.875rem;
-		color: #475569;
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+		overflow-wrap: break-word;
+	}
+	.table th:first-child,
+	.table td:first-child {
+		padding-left: 0;
+	}
+	.table th:last-child,
+	.table td:last-child {
+		padding-right: 0;
 	}
 
 }
@@ -890,6 +922,37 @@ html.dark {
 .article-body hr {
 	margin: 1.75rem 0;
 	border-color: var(--color-border);
+}
+.article-body table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1.5rem 0;
+	table-layout: auto;
+	text-align: left;
+}
+.article-body table th,
+.article-body table td {
+	padding: 0.65rem 0.75rem;
+	vertical-align: top;
+	border-bottom: 1px solid var(--color-border);
+	overflow-wrap: break-word;
+}
+.article-body table th {
+	font-family: var(--font-sans);
+	font-size: 0.72rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--color-muted);
+	border-bottom-color: var(--color-border-strong);
+}
+.article-body table th:first-child,
+.article-body table td:first-child {
+	padding-left: 0;
+}
+.article-body table th:last-child,
+.article-body table td:last-child {
+	padding-right: 0;
 }
 
 /* ------------------------------------------------------------------ */

@@ -1851,7 +1851,7 @@ html.dark .viewer-series-toggle { color: var(--color-muted); }
 /* #94a3b8 → var(--color-muted-light) */
 html.dark .text-muted-light                { color: var(--color-muted-light); }
 html.dark .text-muted-light-alt            { color: var(--color-muted-light); }
-html.dark .text-slate-400                  { color: var(--color-muted-light); }
+html.dark .text-slate-400                  { color: var(--color-muted); }
 html.dark .text-meta-tiny                  { color: var(--color-muted-light); }
 html.dark .text-caption-italic             { color: var(--color-muted-light); }
 html.dark .icon-muted                      { color: var(--color-muted-light); }
@@ -1868,7 +1868,7 @@ html.dark .toc-hscroll button.is-active svg { color: var(--color-ink-muted); }
 html.dark .text-slate-700             { color: var(--color-ink); }
 html.dark .text-label                  { color: var(--color-ink); }
 html.dark .text-label-sm               { color: var(--color-ink); }
-html.dark .heading-snug-dark           { color: var(--color-ink); }
+html.dark .heading-snug-dark           { color: var(--color-ink-strong); }
 html.dark .viewer-meta-value           { color: var(--color-ink); }
 
 /* #334155 → var(--color-ink) */
@@ -1880,6 +1880,8 @@ html.dark .badge-modal.mono            { color: var(--color-ink-muted); }
 html.dark .text-slate-900              { color: var(--color-ink-strong); }
 html.dark .heading-lg                  { color: var(--color-ink-strong); }
 html.dark .heading-xl                  { color: var(--color-ink-strong); }
+html.dark .heading-base                { color: var(--color-ink-strong); }
+html.dark .heading-sub                 { color: var(--color-ink); }
 
 /* #f1f5f9 → var(--color-surface-alt) */
 html.dark .bg-slate-100 { background: var(--color-surface-alt); }
@@ -1891,12 +1893,12 @@ html.dark .from-slate-50       { --tw-gradient-from: var(--color-surface-alt); -
 /* #fff → var(--color-surface) */
 html.dark .bg-white            { background: var(--color-surface); }
 
-/* #e2e8f0 → var(--color-border) */
-html.dark .text-slate-200      { color: var(--color-border); }
+/* #e2e8f0 → light text / border */
+html.dark .text-slate-200      { color: #e2e8f0; }
 html.dark .bg-slate-200        { background: var(--color-border); }
 
-/* #cbd5e1 → var(--color-border-strong) */
-html.dark .text-slate-300      { color: var(--color-border-strong); }
+/* #cbd5e1 → light text / border-strong */
+html.dark .text-slate-300      { color: #cbd5e1; }
 html.dark .bg-slate-300        { background: var(--color-border-strong); }
 
 /* ---- Dividers ---- */

@@ -101,15 +101,13 @@ html.dark {
 	--color-surface:      #1e293b; /* was #111827 → now visible against bg */
 	--color-surface-alt:  #131c2e; /* code / note-box background */
 
-	/* Ink — muted blue-greys that reduce glare without sacrificing legibility.
-	   Pure or near-white text on dark backgrounds causes "halation" (text seems
-	   to glow or bleed). These tinted greys keep contrast well above WCAG AA
-	   while feeling soft on the eyes. */
-	--color-ink:          #9ca8b6; /* muted blue-grey — ~8.5:1, comfortable body */
-	--color-ink-strong:   #c2ccd8; /* softer grey-blue — ~12:1, headings */
-	--color-ink-muted:    #8a96a4; /* secondary text — ~7:1, readable */
-	--color-muted:        #94a3b8; /* labels & UI — ~5.9:1 */
-	--color-muted-light:  #64748b; /* markers & annotations — ~4.2:1 */
+	/* Ink — crisp, glare-controlled off-whites and slate-greys meeting WCAG AA+
+	   contrast against both page ground (#0b1120) and card surfaces (#1e293b). */
+	--color-ink:          #dbe4ee; /* crisp body text — ~11:1 on #1e293b */
+	--color-ink-strong:   #f1f5f9; /* bright off-white headings — ~13.5:1 on #1e293b */
+	--color-ink-muted:    #cbd5e1; /* secondary/paragraph copy — ~9.5:1 on #1e293b */
+	--color-muted:        #b0becf; /* labels & eyebrows — ~7.5:1 on #1e293b */
+	--color-muted-light:  #94a3b8; /* markers & annotations — ~5.3:1 on #1e293b */
 
 	/* Borders — must be visible; hairline at 1.2:1 reads as nothing. */
 	--color-border:       #334155; /* was #1e293b — now ~2.4:1 */
@@ -1681,7 +1679,7 @@ html.dark .d-num {
 	top: 1.25rem;
 	bottom: 0.6rem;
 	width: 2px;
-	background: #b0b8c1;
+	background: var(--color-border-strong);
 	transform: translatex(-50%);
 }
 .part-mark-dot::before {
@@ -1699,7 +1697,7 @@ html.dark .d-num {
 	font-weight: 700;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: #1e293b;
+	color: var(--color-ink-strong);
 	padding-top: 1rem;
 	border-top: 2px solid var(--accent, #94a3b8);
 }
@@ -1708,7 +1706,7 @@ html.dark .d-num {
 	font-weight: 400;
 	font-size: 0.9375rem;
 	letter-spacing: 0.05em;
-	color: #475569;
+	color: var(--color-ink-muted);
 	margin-top: 0.5rem;
 	padding-top: 0.625rem;
 	border-top: 1px solid var(--accent, #94a3b8);
@@ -1760,16 +1758,25 @@ html.dark .bg-slate-900     { background: var(--color-surface) !important; }
 html.dark .from-slate-50    { --tw-gradient-from: var(--color-surface-alt) !important; }
 html.dark .to-slate-200     { --tw-gradient-to: var(--color-border) !important; }
 
-html.dark .text-white       { color: var(--color-ink-strong) !important; }
-html.dark .text-slate-200   { color: var(--color-border) !important; }
-html.dark .text-slate-300   { color: var(--color-border-strong) !important; }
-html.dark .text-slate-400   { color: var(--color-muted-light) !important; }
+html.dark .text-white       { color: #f8fafc !important; }
+html.dark .text-slate-200   { color: #e2e8f0 !important; }
+html.dark .text-slate-300   { color: #cbd5e1 !important; }
+html.dark .text-slate-400   { color: var(--color-muted) !important; }
 html.dark .text-slate-500   { color: var(--color-muted) !important; }
 html.dark .text-slate-600   { color: var(--color-ink-muted) !important; }
 html.dark .text-slate-700   { color: var(--color-ink) !important; }
 html.dark .text-slate-800   { color: var(--color-ink) !important; }
 html.dark .text-slate-900   { color: var(--color-ink-strong) !important; }
 html.dark .text-slate-950   { color: var(--color-ink-strong) !important; }
+
+html.dark .entry-title,
+html.dark .entry-title-sm { color: var(--color-ink-strong); }
+html.dark .para strong,
+html.dark .para-sm strong,
+html.dark .list strong,
+html.dark .para b,
+html.dark .para-sm b,
+html.dark .list b { color: var(--color-ink-strong); }
 
 html.dark .border-slate-200 { border-color: var(--color-border) !important; }
 html.dark .border-slate-300 { border-color: var(--color-border-strong) !important; }

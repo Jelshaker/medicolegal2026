@@ -18,7 +18,7 @@ keyTakeaways:
 ## **South Carolina Wrongful Death Verdict (Over the pond)**
 
 **State Court, Columbia, South Carolina, United States**  
-**Two-week jury trial — Verdict: $24 million (including >$14.6m non-economic damages)**
+**Two-week jury trial, verdict: $24 million (including >$14.6m non-economic damages)**
 
 ### Facts and imaging
 
@@ -30,7 +30,7 @@ A 36-year-old commercial pilot and former F-16 fighter pilot underwent a cathete
 
 ### Outcome and significance
 
-Following a two-week trial, the South Carolina jury returned a **$24 million** wrongful death verdict. While US damages awards reflect state tort rules and lay jury assessment rather than UK quantum principles, the clinical lesson is universal: in post-ablation patients presenting with persistent thoracic or systemic symptoms, the mediastinum and oesophagus require targeted review for perforation or fistulation.
+Following a two-week trial, the South Carolina jury returned a **$24 million** wrongful death verdict. While US damages awards reflect state tort rules and lay jury assessment rather than UK quantum principles, the clinical point applies equally in UK practice: in post-ablation patients with persistent thoracic or systemic symptoms, the mediastinum and oesophagus require targeted review for perforation or fistulation.
 
 ### References
 

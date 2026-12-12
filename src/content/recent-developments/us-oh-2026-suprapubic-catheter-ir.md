@@ -17,7 +17,7 @@ keyTakeaways:
 
 ## **Oh v. Jeffries, M.D., et al. (Over the pond)**
 
-**Fulton County State Court, Georgia, United States — Case No. 20EV002508**  
+**Fulton County State Court, Georgia, United States (Case No. 20EV002508)**  
 **Verdict delivered: 4 August 2026 ($15 million)**
 
 ### Facts and procedure
@@ -29,7 +29,7 @@ Byung "Ben" Oh, a 77-year-old retired veteran, was admitted to WellStar Atlanta 
 
 ### Outcome and significance
 
-The Fulton County jury awarded **$15 million** ($13m for full value of life; $2m for conscious pain and suffering), apportioning **32.5% fault** to the interventional radiologist and practice group and **67.5% fault** to the attending physician and hospital group (clearing a nephrologist and urologist). For UK interventionalists, it underscores the need to confirm intravesical catheter position fluoroscopically or sonographically and to escalate unexpected drain output immediately.
+The Fulton County jury awarded **$15 million** ($13m for full value of life; $2m for conscious pain and suffering), apportioning **32.5% fault** to the interventional radiologist and practice group and **67.5% fault** to the attending physician and hospital group (clearing a nephrologist and urologist). For UK interventionalists, it highlights the need to confirm intravesical catheter position on imaging and to investigate unexpected drain output promptly.
 
 ### References
 

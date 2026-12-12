@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "Why does the distinction between Conduct and Capability matter so much under MHPS?",
-    a: "Conduct concerns (Part III) address behavioural or disciplinary misconduct, whereas capability concerns (Part IV) address clinical performance and require structured assessment, remediation, and support—and health issues (Part V) require occupational health involvement. Mislabelling clinical capability or ill health as misconduct to pursue a fast-track dismissal regularly renders a dismissal unfair.",
+    a: "Conduct concerns (Part III) address behavioural or disciplinary misconduct, whereas capability concerns (Part IV) address clinical performance and require structured assessment, remediation, and support, and health issues (Part V) require occupational health involvement. Mislabelling clinical capability or ill health as misconduct to pursue a fast-track dismissal regularly renders a dismissal unfair.",
   },
   {
     q: "How does the Employment Rights Act 2025 affect NHS doctors?",
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "What Occupational Maternity Pay (OMP) do NHS consultants receive and how does IRR17 protect pregnant radiologists?",
-    a: "With 12 months of continuous NHS service by the 11th week before the Expected Week of Childbirth (and an intention to return for at least 3 months), consultants receive 8 weeks at full pay, 18 weeks at half pay plus SMP/MA, 13 weeks at SMP/MA only, and 13 weeks unpaid. Once pregnancy is declared in writing, IRR17 requires an individual radiation risk assessment limiting foetal dose to 1 mSv for the remainder of the pregnancy—typically meaning temporary reallocation away from fluoroscopy, interventional radiology, or nuclear medicine lists on full pay.",
+    a: "With 12 months of continuous NHS service by the 11th week before the Expected Week of Childbirth (and an intention to return for at least 3 months), consultants receive 8 weeks at full pay, 18 weeks at half pay plus SMP/MA, 13 weeks at SMP/MA only, and 13 weeks unpaid. Once pregnancy is declared in writing, IRR17 requires an individual radiation risk assessment limiting foetal dose to 1 mSv for the remainder of the pregnancy, typically requiring temporary reallocation away from fluoroscopy, interventional radiology, or nuclear medicine lists on full pay.",
   },
   {
     q: "How do Neonatal Care Leave and extended redundancy protection work for NHS doctors?",
@@ -49,15 +49,15 @@ const faqs = [
   <PageHero
     eyebrow="NHS employment · Employment law"
     title="Employment Law in the NHS"
-    description="Maintaining High Professional Standards (MHPS), Conduct vs Capability, statutory unfair dismissal and whistleblowing protections, and managing parallel GMC scrutiny."
+    description="Maintaining High Professional Standards (MHPS), Conduct vs Capability, statutory unfair dismissal and whistleblowing protections, parental rights, and parallel GMC scrutiny."
     heroImage={PAGE_HERO_IMAGES["/nhs-employment/employment-law"] || undefined}
   />
 
   <PageIntro
     eyebrow="Contractual &amp; statutory framework"
     paragraphs={[
-      "NHS consultant employment sits on two overlapping tracks: internal contractual procedures—principally Maintaining High Professional Standards (MHPS)—and general UK statutory employment law enforceable in the Employment Tribunal.",
-      "Understanding how those tracks interact—especially the boundary between clinical discrepancy learning, capability remediation, disciplinary misconduct, and protected disclosures—is vital for both consultants and clinical leaders.",
+      "NHS consultant employment is governed by both internal contractual procedures (principally Maintaining High Professional Standards, or MHPS) and statutory employment law enforceable in the Employment Tribunal.",
+      "Understanding how those rules operate, particularly the distinction between clinical discrepancy learning, capability remediation, disciplinary misconduct, parental protections, and protected disclosures, helps both consultants and clinical leads handle disputes properly.",
     ]}
     contents={[
       { href: "#mhps", label: "Maintaining High Professional Standards (MHPS)" },
@@ -125,7 +125,7 @@ const faqs = [
           </ul>
           <p class="para-sm mt-2">
             A recurring error in Trust proceedings is mislabelling a clinical
-            capability or health issue as "misconduct" to bypass remediation—an
+            capability or health issue as "misconduct" to bypass remediation, an
             error that routinely leads to findings of unfair dismissal and
             contractual breach.
           </p>
@@ -134,14 +134,15 @@ const faqs = [
         <div class="entry">
           <h3 class="entry-title">Representation rights &amp; parallel GMC referrals</h3>
           <p class="para-sm">
-            MHPS hearings carry career-defining consequences. Consultants should
-            insist on natural justice—clear Terms of Reference, full disclosure of
-            evidence, and proper accompaniment (BMA/union representative or, where
-            serious allegations or regulatory risk arise, legal representation as
-            permitted under Trust policy and recent case law). Because Trust
-            investigations often run alongside <strong>GMC / MPTS</strong>
-            referrals, statements prepared for internal MHPS interviews must be
-            coordinated carefully with your medical defence organisation.
+            MHPS hearings carry serious professional consequences. Consultants
+            should insist on natural justice: clear Terms of Reference, full
+            disclosure of evidence, and proper accompaniment (BMA/union
+            representative or, where serious allegations or regulatory risk arise,
+            legal representation as permitted under Trust policy and recent case
+            law). Because Trust investigations often run alongside <strong>GMC /
+            MPTS</strong> referrals, statements prepared for internal MHPS
+            interviews must be coordinated carefully with your medical defence
+            organisation.
           </p>
         </div>
       </div>
@@ -177,9 +178,9 @@ const faqs = [
             <strong>Employment Rights Act 2025</strong> implementation timetable,
             the qualifying service threshold for ordinary unfair dismissal is due
             to reduce from two years to <strong>six months from 1 January 2027</strong>,
-            and the statutory cap on compensatory awards is being removed—raising
-            financial exposure significantly for Trusts that mishandle probationary
-            or substantive dismissals.
+            and the statutory cap on compensatory awards is being removed. This
+            increases financial exposure for Trusts that mishandle probationary or
+            substantive dismissals.
           </p>
         </div>
 
@@ -187,9 +188,9 @@ const faqs = [
           <h3 class="entry-title">Whistleblowing (Public Interest Disclosure Act 1998)</h3>
           <p class="para-sm">
             Doctors who make a qualifying disclosure in the reasonable belief that
-            it is in the public interest—such as reporting unsafe reporting
+            it is in the public interest (such as reporting unsafe reporting
             backlogs, unactioned critical findings, or defective imaging
-            equipment—enjoy statutory protection against detriment and automatic
+            equipment) have statutory protection against detriment and automatic
             unfair dismissal, with <strong>no qualifying service period</strong>
             and <strong>uncapped compensation</strong>. Disclosures can be raised
             internally (including via a Trust's Freedom to Speak Up Guardian) or to
@@ -202,10 +203,10 @@ const faqs = [
           <p class="para-sm">
             Protects employees and applicants against direct/indirect
             discrimination, harassment, and victimisation across protected
-            characteristics. Where a consultant has a disability (physical or
-            mental impairment with substantial, long-term adverse effect), the
+            characteristics. Where a consultant has a disability (a physical or
+            mental impairment with a substantial, long-term adverse effect), the
             Trust owes an active duty to make <strong>reasonable adjustments</strong>
-            (e.g. ergonomic reporting workstations, adjusted session loads, or
+            (such as ergonomic reporting workstations, adjusted session loads, or
             phased returns). Employers also owe a proactive legal duty to take
             reasonable steps to prevent sexual harassment in the workplace.
           </p>
@@ -270,7 +271,7 @@ const faqs = [
         </div>
 
         <div class="entry">
-          <h3 class="entry-title">Radiation Safety in Pregnancy (IRR17 — Radiology-Specific)</h3>
+          <h3 class="entry-title">Radiation Safety in Pregnancy (IRR17, Radiology-Specific)</h3>
           <p class="para-sm">
             Once a radiologist notifies their Trust of pregnancy in writing, the
             employer owes a statutory duty under the <em>Ionising Radiations
@@ -280,7 +281,7 @@ const faqs = [
           </p>
           <ul class="list mt-2">
             <li><strong>1 mSv foetal dose limit:</strong> working conditions must restrict the equivalent dose to the abdomen/foetus to <strong>1 mSv</strong> for the remainder of the pregnancy.</li>
-            <li><strong>Job plan reallocation on full pay:</strong> interventional, fluoroscopy, and nuclear medicine sessions carrying higher exposure risk must be temporarily adjusted—reallocating you to non-radiation duties (diagnostic reporting, MDTs, audit, teaching) without loss of pay or detriment.</li>
+            <li><strong>Job plan reallocation on full pay:</strong> interventional, fluoroscopy, and nuclear medicine sessions carrying higher exposure risk must be temporarily adjusted, reallocating you to non-radiation duties (diagnostic reporting, MDTs, audit, teaching) without loss of pay or detriment.</li>
           </ul>
         </div>
 
@@ -311,7 +312,7 @@ const faqs = [
           <h3 class="entry-title">Extended Redundancy Protection &amp; Flexible / LTFT Return</h3>
           <ul class="list">
             <li><strong>18-month redundancy protection:</strong> under the <em>Protection from Redundancy (Pregnancy and Family Leave) Act 2023</em>, priority entitlement to suitable alternative employment runs from written notification of pregnancy until <strong>18 months</strong> after the child's birth or adoption placement (and also protects qualifying Shared Parental Leave takers).</li>
-            <li><strong>Flexible working &amp; LTFT job planning:</strong> employees hold a day-one statutory right to make up to two flexible working requests in any 12-month period, with a 2-month decision window and mandatory consultation before any refusal—frequently used to agree Less Than Full Time (LTFT) PA reductions, compressed weeks, or adjusted on-call arrangements on return.</li>
+            <li><strong>Flexible working &amp; LTFT job planning:</strong> employees hold a day-one statutory right to make up to two flexible working requests in any 12-month period, with a 2-month decision window and mandatory consultation before any refusal. This is commonly used to agree Less Than Full Time (LTFT) PA reductions, compressed weeks, or adjusted on-call arrangements on return.</li>
           </ul>
         </div>
       </div>
@@ -339,8 +340,8 @@ const faqs = [
     >
       <ul class="list">
         <li><strong>Engage BMA and MDO immediately:</strong> contact your medical defence organisation and BMA employment adviser before attending any formal investigatory meeting or signing an agreed restriction of practice.</li>
-        <li><strong>Keep REALM / discrepancy learning separate:</strong> routine radiological discrepancies reviewed in departmental learning meetings (REALM) are educational quality-improvement tools—not admissions of negligence or misconduct (see <a href="/medicolegal-fundamentals" class="underline underline-offset-4">Medicolegal Fundamentals</a>).</li>
-        <li><strong>Preserve contemporaneous records:</strong> save emails, job plan diaries, safety escalations, and meeting notes securely (respecting patient confidentiality and Trust data rules—never forward patient-identifiable data to personal accounts).</li>
+        <li><strong>Keep REALM / discrepancy learning separate:</strong> routine radiological discrepancies reviewed in departmental learning meetings (REALM) are educational quality-improvement tools, not admissions of negligence or misconduct (see <a href="/medicolegal-fundamentals" class="underline underline-offset-4">Medicolegal Fundamentals</a>).</li>
+        <li><strong>Preserve contemporaneous records:</strong> save emails, job plan diaries, safety escalations, and meeting notes securely (respecting patient confidentiality and Trust data rules; never forward patient-identifiable data to personal accounts).</li>
         <li><strong>Watch strict tribunal deadlines:</strong> Employment Tribunal claims generally expire <strong>three months minus one day</strong> from the dismissal or discriminatory/detrimental act, subject to mandatory ACAS Early Conciliation. Internal MHPS appeals do not automatically extend statutory tribunal limitation dates.</li>
       </ul>
     </Section>

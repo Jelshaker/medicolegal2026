@@ -29,7 +29,7 @@ In August 2013, 62-year-old Althea Wright attended the emergency department at M
 
 ### Outcome and significance
 
-A Cook County jury awarded **$8.125 million** to Ms Wright's estate and family. The case is a stark reminder that PACS audit logs and viewing durations can become central exhibits in litigation, and that workload or fatigue will not excuse a failure to meet the standard of reasonable care.
+A Cook County jury awarded **$8.125 million** to Ms Wright's estate and family. The case shows that PACS audit logs and viewing durations can be examined as evidence at trial, and that workload or fatigue will not excuse a failure to meet the standard of reasonable care.
 
 ### References
 

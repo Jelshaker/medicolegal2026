@@ -18,7 +18,7 @@ keyTakeaways:
 ## **Lui v. Thomas / Diagnostic Imaging NW (Over the pond)**
 
 **Multnomah County Circuit Court, Oregon, United States**  
-**11-day jury trial — Verdict returned November 2026 ($7.8 million)**
+**11-day jury trial, verdict returned November 2026 ($7.8 million)**
 
 ### Facts and imaging
 
@@ -32,7 +32,7 @@ Wendi K. Lui, a 51-year-old non-smoker with dense breast tissue and a family his
 
 Mrs Lui's estate and husband (who declined confidential settlement offers) pursued the claim to trial. The jury awarded **$7.8 million** against the radiologist and her practice group.
 
-For UK radiologists, the verdict illustrates the familiar hazard of "tunnel vision" on organ-specific protocols: structures included in the field of view—such as the lung bases, mediastinum, and chest wall on breast MRI—must be systematically reviewed rather than assumed to be artefactual.
+For UK radiologists, the case shows the risk of narrowing review solely to the target organ: visible structures in the field of view (such as the lung bases, mediastinum, and chest wall on breast MRI) must be inspected systematically rather than assumed to be artefactual.
 
 ### References
 

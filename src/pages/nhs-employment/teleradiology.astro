@@ -11,7 +11,7 @@ export const prerender = true;
 const faqs = [
   {
     q: "Does NHS state-backed indemnity (CNST) cover me when reporting for a commercial teleradiology company?",
-    a: "Usually no. The Clinical Negligence Scheme for Trusts (CNST) covers clinical negligence arising from internal NHS Trust work. When reporting via an independent commercial teleradiology company—even if the scan originated from an NHS hospital—you must verify in writing whether the company's corporate malpractice policy covers you personally (including run-off cover) or whether you require separate personal indemnity.",
+    a: "Usually no. The Clinical Negligence Scheme for Trusts (CNST) covers clinical negligence arising from internal NHS Trust work. When reporting via an independent commercial teleradiology company (even if the scan originated from an NHS hospital), you must verify in writing whether the company's corporate malpractice policy covers you personally (including run-off cover) or whether you require separate personal indemnity.",
   },
   {
     q: "Can I report commercial teleradiology scans while on call for my NHS Trust?",
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Do I have to declare teleradiology work at my NHS appraisal and job plan review?",
-    a: "Yes. Under GMC revalidation requirements you must declare your whole scope of practice—including teleradiology volume, discrepancy/REALM feedback, and audit—at annual appraisal. Under Schedule 9 you must also disclose external reporting commitments to your NHS Trust at annual job planning.",
+    a: "Yes. Under GMC revalidation requirements you must declare your whole scope of practice (including teleradiology volume, discrepancy/REALM feedback, and audit) at annual appraisal. Under Schedule 9 you must also disclose external reporting commitments to your NHS Trust at annual job planning.",
   },
 ] as const;
 ---
@@ -41,20 +41,20 @@ const faqs = [
   <PageHero
     eyebrow="NHS employment · Teleradiology"
     title="Working in Teleradiology"
-    description="Employment status, IR35, NHS Schedule 9 conflicts, indemnity gaps, contract red flags, RCR standards, and IR(ME)R 2024 from the reporting radiologist's perspective."
+    description="Employment status, IR35, NHS Schedule 9 conflicts, indemnity gaps, contract terms, RCR standards, and IR(ME)R 2024 from the reporting radiologist's perspective."
     heroImage={PAGE_HERO_IMAGES["/nhs-employment/teleradiology"] || undefined}
   />
 
   <PageIntro
     eyebrow="The reporting radiologist's perspective"
     paragraphs={[
-      "Outsourced and remote reporting is now embedded across UK radiology. Yet working for commercial teleradiology companies places the individual radiologist in a distinct legal and regulatory position—bridging NHS employment obligations, commercial contracting, tax status, and personal indemnity.",
-      "This guide examines the practical legal, contractual, and governance issues you should verify before signing with or reporting for a teleradiology provider.",
+      "Outsourced and remote reporting now account for a significant share of UK radiology work. Reporting for a commercial teleradiology company raises separate legal, tax, and regulatory issues alongside substantive NHS employment.",
+      "This guide sets out the main contractual, indemnity, Schedule 9, and governance points to check before signing with or reporting for a teleradiology provider.",
     ]}
     contents={[
       { href: "#status-and-ir35", label: "Contracting models, worker status & IR35" },
       { href: "#nhs-conflicts", label: "NHS Schedule 9 & conflicts of interest" },
-      { href: "#indemnity-and-liability", label: "Indemnity, CNST & contract red flags" },
+      { href: "#indemnity-and-liability", label: "Indemnity, CNST & contract terms" },
       { href: "#governance-and-irmer", label: "RCR standards, appraisal & IR(ME)R 2024" },
       { href: "#faqs", label: "Common questions" },
     ]}
@@ -89,7 +89,7 @@ const faqs = [
             several models: direct <strong>PAYE employment</strong>, casual or
             zero-hours <strong>"worker"</strong> contracts, direct
             <strong>self-employed sole-trader</strong> agreements, or via a
-            <strong>Personal Service Company (PSC)</strong> / umbrella company.
+            <strong>Personal Service Company (PSC)</strong> or umbrella company.
           </p>
         </div>
 
@@ -100,12 +100,12 @@ const faqs = [
             <strong>NHS Trust</strong> (a public-sector end-client) or a medium/large
             private company, the end-client or fee-payer is responsible for
             issuing a <strong>Status Determination Statement (SDS)</strong>. Status
-            turns on substance rather than wording—principally personal service
-            and genuine right of <strong>substitution</strong>, degree of
-            <strong>control</strong> over how/when work is done, and
-            <strong>mutuality of obligation</strong>. Where an NHS Trust applies
-            an inside-IR35 determination, tax and National Insurance are deducted
-            at source via PAYE.
+            turns on the reality of the working arrangement rather than contract
+            labels alone: personal service and any genuine right of
+            <strong>substitution</strong>, degree of <strong>control</strong> over
+            how and when work is done, and <strong>mutuality of obligation</strong>.
+            Where an NHS Trust applies an inside-IR35 determination, tax and
+            National Insurance are deducted at source via PAYE.
           </p>
         </div>
 
@@ -113,10 +113,10 @@ const faqs = [
           <h3 class="entry-title">Employment status: "worker" vs independent contractor</h3>
           <p class="para-sm">
             Separate from tax status, UK employment tribunals look at the real
-            working relationship. Even if a contract calls you an "independent
-            contractor", high levels of platform control, fixed shift allocations,
-            and personal performance requirements may confer statutory
-            <strong>worker status</strong>—carrying rights to paid statutory
+            working relationship. Even if a contract describes you as an
+            "independent contractor", strict platform control, fixed shift
+            allocations, and personal performance requirements may confer statutory
+            <strong>worker status</strong>, carrying rights to paid statutory
             annual leave and whistleblowing protection under the <em>Public Interest
             Disclosure Act 1998</em>.
           </p>
@@ -153,9 +153,9 @@ const faqs = [
             disclose regular external teleradiology commitments to your NHS
             employer on appointment and at annual job plan review (see
             <a href="/nhs-employment/job-planning" class="underline underline-offset-4">Job Planning</a>).
-            Failing to declare secondary reporting—or reporting volumes that
-            cause fatigue affecting NHS safety—can trigger disciplinary or pay-progression
-            consequences.
+            Failing to declare secondary reporting, or reporting volumes that
+            cause fatigue affecting NHS safety, can trigger disciplinary or
+            pay-progression consequences.
           </p>
         </div>
 
@@ -172,7 +172,7 @@ const faqs = [
     </Section>
   </div>
 
-  <!-- PART III: INDEMNITY & CONTRACT RED FLAGS -->
+  <!-- PART III: INDEMNITY & CONTRACT TERMS -->
   <div class="part-bg" style="--accent: #a05c5c;">
     <span class="part-accent"></span>
 
@@ -188,7 +188,7 @@ const faqs = [
       id="indemnity-and-liability"
       index="03"
       eyebrow="Part III"
-      title="Indemnity, CNST &amp; Contract Red Flags"
+      title="Indemnity, CNST &amp; Contract Terms"
       lead="Verifying malpractice cover and reading commercial terms critically before signing."
     >
       <div class="entry-list">
@@ -196,39 +196,38 @@ const faqs = [
           <h3 class="entry-title">The CNST indemnity gap</h3>
           <p class="para-sm">
             The <strong>Clinical Negligence Scheme for Trusts (CNST)</strong> in
-            England (and devolved equivalents) covers internal NHS work—it does
+            England (and devolved equivalents) covers internal NHS work; it does
             <strong>not</strong> automatically cover independent commercial
             teleradiology, even when the underlying scan comes from an NHS
             hospital. Under RCR teleradiology standards, you must ensure
-            comprehensive indemnity matching the clinical risk is in place.
+            appropriate indemnity matching the clinical risk is in place.
           </p>
         </div>
 
         <div class="entry">
           <h3 class="entry-title">Checking company vs personal indemnity</h3>
           <ul class="list">
-            <li><strong>Claims-made vs occurrence-based:</strong> if the company provides <em>claims-made</em> cover, confirm in writing who pays for <strong>run-off cover</strong> if you leave the company or retire—radiology cancer claims frequently arise years after the report.</li>
-            <li><strong>Scope &amp; jurisdiction:</strong> verify that your personal MDO or commercial insurer covers the exact modalities, subspecialties (e.g. paediatric, oncology), and volume of remote work, and—if you report from outside the UK—covers cross-border practice.</li>
+            <li><strong>Claims-made vs occurrence-based:</strong> if the company provides <em>claims-made</em> cover, confirm in writing who pays for <strong>run-off cover</strong> if you leave the company or retire, as missed-cancer claims frequently arise years after the report.</li>
+            <li><strong>Scope &amp; jurisdiction:</strong> verify that your personal MDO or commercial insurer covers the exact modalities, subspecialties (such as paediatric or oncology reporting), and volume of remote work, and covers cross-border practice if you report from outside the UK.</li>
           </ul>
         </div>
 
         <div class="entry">
           <h3 class="entry-title">Commercial contract clauses to scrutinise</h3>
           <ul class="list">
-            <li><strong>Indemnity &amp; hold-harmless clauses:</strong> watch for one-sided indemnities requiring you to indemnify the company for all losses, legal costs, or platform/system failures.</li>
-            <li><strong>Fee structure &amp; clawbacks:</strong> check how multi-region studies, addenda, and quality-review disputes affect fee-per-report or sessional remuneration, and whether turnaround-time (TAT) penalties or fee clawbacks apply.</li>
+            <li><strong>Indemnity &amp; hold-harmless clauses:</strong> watch for one-sided indemnities requiring you to indemnify the company for losses, legal costs, or platform and system failures.</li>
+            <li><strong>Fee structure &amp; clawbacks:</strong> check how multi-region studies, addenda, and quality-review disputes affect fee-per-report or sessional pay, and whether turnaround-time (TAT) penalties or fee clawbacks apply.</li>
             <li><strong>Restrictive covenants:</strong> check non-compete or non-solicitation clauses barring you from reporting for competing providers or contracting directly with NHS Trusts after termination.</li>
-            <li><strong>Suspension &amp; termination:</strong> confirm notice periods and how clinical complaints, discrepancy reviews, or platform deactivation are handled fairly.</li>
+            <li><strong>Suspension &amp; termination:</strong> confirm notice periods and how clinical complaints, discrepancy reviews, or platform deactivation are handled.</li>
           </ul>
         </div>
       </div>
 
       <Callout tone="limit" title="Speed vs standard of care">
         <p class="para-sm">
-          Piece-rate (per-scan) remuneration rewards speed, but the legal
-          standard of care—<em>Bolam</em> / <em>Bolitho</em> and whole-image
-          review—makes no allowance for rushed reporting or commercial turnaround
-          targets.
+          Piece-rate (per-scan) pay rewards speed, but the legal standard of care
+          (<em>Bolam</em> / <em>Bolitho</em> and whole-image review) makes no
+          allowance for rushed reporting or commercial turnaround targets.
         </p>
       </Callout>
     </Section>
@@ -251,15 +250,15 @@ const faqs = [
       index="04"
       eyebrow="Part IV"
       title="RCR Standards, Appraisal, IR(ME)R 2024 &amp; Data Protection"
-      lead="Regulatory and governance duties that follow every outsourced report."
+      lead="Regulatory and governance duties that apply to every outsourced report."
     >
       <div class="entry-list">
         <div class="entry">
           <h3 class="entry-title">RCR Teleradiology Standards &amp; GMC Specialist Register</h3>
           <p class="para-sm">
             Under the RCR's <em>Standards for the provision of teleradiology within
-            the United Kingdom</em>, anyone reporting UK/NHS studies—regardless of
-            where they sit globally—must hold an active licence to practise and be
+            the United Kingdom</em>, anyone reporting UK/NHS studies (regardless of
+            where they sit globally) must hold an active licence to practise and be
             on the <strong>GMC Clinical Radiology Specialist Register</strong>.
             Providers must give you access to adequate clinical history, relevant
             prior imaging, and a clear, auditable fail-safe pathway for urgent or
@@ -273,18 +272,18 @@ const faqs = [
             GMC revalidation applies across your <strong>entire scope of
             practice</strong>. Ensure your teleradiology provider supplies annual
             case-volume summaries, discrepancy/REALM outcomes, and audit data so
-            you can include them transparently in your NHS appraisal portfolio.
+            you can include them in your NHS appraisal portfolio.
           </p>
         </div>
 
         <div class="entry">
-          <h3 class="entry-title">IR(ME)R (Amendment) Regulations 2024 — Regulation 6A</h3>
+          <h3 class="entry-title">IR(ME)R (Amendment) Regulations 2024: Regulation 6A</h3>
           <p class="para-sm">
             Under the 2024 amendments to IR(ME)R 2017 (see
             <a href="/radiology-legislation" class="underline underline-offset-4">Radiology Legislation</a>),
             <strong>Regulation 6A</strong> imposes an explicit duty of formal
             cooperation and information sharing between employers where patient
-            pathways cross organisational boundaries—directly engaging outsourced
+            pathways cross organisational boundaries, directly covering outsourced
             teleradiology arrangements and clinical evaluation records.
           </p>
         </div>
@@ -295,9 +294,9 @@ const faqs = [
             Reporting from home engages strict data-protection and hardware
             standards: calibrated diagnostic-grade displays meeting RCR viewing
             specifications, encrypted VPN/PACS connections, physical screen
-            privacy from household members, and—if reporting outside the UK—compliance
-            with UK GDPR international data transfer restrictions (never export or
-            store patient data locally on personal drives).
+            privacy from household members, and (if reporting outside the UK)
+            compliance with UK GDPR international data transfer restrictions. Never
+            export or store patient data locally on personal drives.
           </p>
         </div>
       </div>

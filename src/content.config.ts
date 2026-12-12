@@ -16,6 +16,7 @@ const recentDevelopmentsSchema = z.object({
 		"practice",
 		"regulation",
 		"case-law",
+		"employment",
 	]),
 	tags: z.array(z.string()).default([]),
 	author: z.string().default("Dr Joseph El-Sheikha, MBChB MRCS FRCR"),

@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Section from "../../components/Section.astro";
+import Callout from "../../components/Callout.astro";
+import { PAGE_HERO_IMAGES } from "../../consts";
+
+export const prerender = true;
+
+const guides = [
+  {
+    num: "01",
+    title: "Consultant Interviews (AAC)",
+    href: "/nhs-employment/consultant-interviews",
+    description:
+      "The NHS (Appointment of Consultants) Regulations 1996, Advisory Appointments Committee (AAC) panel membership, Royal College of Radiologists (RCR) assessors and job plan approval, and practical interview and pre-offer due diligence.",
+    cta: "Read the consultant interviews guide",
+  },
+  {
+    num: "02",
+    title: "Job Planning & Schedule 4 Appeals",
+    href: "/nhs-employment/job-planning",
+    description:
+      "The 2003 NHS Consultant Contract, DCC/SPA splits, RCR workload principles, Schedule 4 appeals, and handling Trust-driven job plan changes, LNC consultation, and organisational restructures.",
+    cta: "Read the job planning guide",
+  },
+  {
+    num: "03",
+    title: "Employment Law in the NHS",
+    href: "/nhs-employment/employment-law",
+    description:
+      "Maintaining High Professional Standards (MHPS), Conduct vs Capability, Employment Rights Act 2025 reforms, NHS parental leave and IRR17 pregnancy adjustments, extended redundancy protection, and whistleblowing (PIDA).",
+    cta: "Read the NHS employment law guide",
+  },
+  {
+    num: "04",
+    title: "Working in Teleradiology",
+    href: "/nhs-employment/teleradiology",
+    description:
+      "Written from the reporting radiologist's perspective: worker status and IR35, NHS Schedule 9 conflicts of interest, CNST vs commercial indemnity and contract red flags, RCR teleradiology standards, and IR(ME)R 2024 duties.",
+    cta: "Read the teleradiology guide",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="NHS Employment for Radiologists | Radiology Law"
+  description="Practical UK reference for consultant radiologists on AAC interviews, NHS job planning, MHPS and employment law, and working for teleradiology providers."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "NHS Employment", href: "/nhs-employment/" },
+  ]}
+>
+  <PageHero
+    eyebrow="NHS employment &amp; practice"
+    title="NHS Employment for Radiologists"
+    description="Appointment regulations, consultant job planning, NHS employment law, and working for commercial teleradiology companies."
+    heroImage={PAGE_HERO_IMAGES["/nhs-employment"] || undefined}
+  />
+
+  <PageIntro
+    eyebrow="Section overview"
+    paragraphs={[
+      "Clinical radiology careers sit at the intersection of NHS contractual terms, statutory employment law, professional regulation, and—increasingly—commercial remote reporting.",
+      "This section brings together four practical reference guides covering consultant appointment panels, annual job planning, NHS disciplinary and statutory protections, and the legal position of radiologists reporting for teleradiology companies.",
+    ]}
+    contents={[
+      { href: "#guides", label: "Employment & teleradiology guides" },
+      { href: "#scope", label: "Jurisdiction & scope" },
+    ]}
+    audience="Written for UK radiology trainees approaching CCT, substantive consultants, clinical directors, and teleradiologists."
+    reviewed="December 2026"
+  />
+
+  <div class="part-bg" style="--accent: #64748b;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part I
+        <span class="part-mark-label-sub">Guides</span>
+      </span>
+    </div>
+
+    <Section
+      id="guides"
+      index="01"
+      eyebrow="Reference guides"
+      title="Four Areas of Consultant Practice"
+      lead="Each guide summarises the relevant statutory framework, contractual terms, and practical risks for UK radiologists."
+    >
+      <div class="mt-6 grid-2-col">
+        {
+          guides.map((guide) => (
+            <article class="tile pad-box">
+              <span class="sec-no">Guide {guide.num}</span>
+              <h3 class="heading-lg">{guide.title}</h3>
+              <p class="para-sm-mt-2">{guide.description}</p>
+              <a href={guide.href} class="link-sm-block">
+                <b>{guide.cta} →</b>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+  </div>
+
+  <div class="part-bg" style="--accent: #5a7a6e;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part II
+        <span class="part-mark-label-sub">Scope</span>
+      </span>
+    </div>
+
+    <Section
+      id="scope"
+      index="02"
+      eyebrow="Jurisdiction"
+      title="Jurisdiction &amp; Scope"
+      lead="Primary focus on England, noting devolved-nation differences."
+    >
+      <p class="para">
+        These guides focus primarily on <strong>England</strong>—specifically the
+        <em>National Health Service (Appointment of Consultants) Regulations 1996</em>,
+        the <em>Terms and Conditions — Consultants (England) 2003</em>, and
+        <em>Maintaining High Professional Standards in the Modern NHS (MHPS)</em>.
+      </p>
+      <p class="para">
+        While core UK statutory employment legislation (such as the
+        <em>Employment Rights Act 1996</em>, the <em>Employment Rights Act 2025</em>,
+        and the <em>Equality Act 2010</em>, with separate parity provisions in Northern
+        Ireland) applies broadly across Great Britain, NHS Scotland, NHS Wales, and
+        Health and Social Care (HSC) Northern Ireland maintain their own consultant
+        contracts, appointment rules, and disciplinary frameworks. Always check the
+        terms applicable to your employing nation and Trust.
+      </p>
+      <p class="para">
+        For radiation safety and reporting duties alongside employment rules, see
+        <a href="/radiology-legislation" class="underline underline-offset-4">Radiology Legislation</a>
+        and
+        <a href="/medicolegal-fundamentals" class="underline underline-offset-4">Medicolegal Fundamentals</a>.
+      </p>
+
+      <Callout tone="caution" title="Scope &amp; disclaimer">
+        <p class="para-sm">
+          This resource provides general educational information for radiologists and
+          does not constitute legal, employment, or tax advice. For live disputes,
+          contract negotiations, MHPS proceedings, or IR35 determinations, take
+          timely advice from the BMA, your medical defence organisation, or a
+          specialist employment lawyer or accountant.
+        </p>
+      </Callout>
+    </Section>
+  </div>
+</BaseLayout>

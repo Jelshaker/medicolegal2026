@@ -16,6 +16,7 @@ const medicolegalFundamentalsTitle = "Medicolegal fundamentals";
 const radiologyLegislationTitle = "Radiology Legislation";
 const radiologyCaseLawTitle = "Radiology Legal Cases";
 const importantNewCasesTitle = "Recent Developments";
+const nhsEmploymentTitle = "NHS Employment & Teleradiology";
 
 const allPosts = (await getCollection("recent-developments"))
   .filter(
@@ -156,7 +157,7 @@ const categoryLabel = (id: string) =>
           >
         </article>
         <article class="tile pad-box">
-          <span class="sec-no">Section 05</span>
+          <span class="sec-no">Section 03</span>
           <h3 class="heading-lg">
             {radiologyLegislationTitle}
           </h3>
@@ -171,7 +172,7 @@ const categoryLabel = (id: string) =>
         </article>
 
         <article class="tile pad-box">
-          <span class="sec-no">Section 03</span>
+          <span class="sec-no">Section 04</span>
           <h3 class="heading-lg">
             {radiologyCaseLawTitle}
           </h3>
@@ -184,7 +185,7 @@ const categoryLabel = (id: string) =>
           >
         </article>
         <article class="tile pad-box">
-          <span class="sec-no">Section 04</span>
+          <span class="sec-no">Section 05</span>
           <h3 class="heading-lg">
             {importantNewCasesTitle}
           </h3>
@@ -194,6 +195,20 @@ const categoryLabel = (id: string) =>
           </p>
           <a href="/recent-developments" class="link-sm-block"
             ><b>Open {importantNewCasesTitle}</b></a
+          >
+        </article>
+        <article class="tile pad-box">
+          <span class="sec-no">Section 06</span>
+          <h3 class="heading-lg">
+            {nhsEmploymentTitle}
+          </h3>
+          <p class="para-sm-mt-2">
+            Consultant AAC interviews, NHS job planning and Schedule 4 appeals,
+            MHPS and employment law, and working for commercial teleradiology
+            providers.
+          </p>
+          <a href="/nhs-employment" class="link-sm-block"
+            ><b>Explore {nhsEmploymentTitle}</b></a
           >
         </article>
       </div>

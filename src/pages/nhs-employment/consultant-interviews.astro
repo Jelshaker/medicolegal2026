@@ -1,0 +1,296 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Section from "../../components/Section.astro";
+import Callout from "../../components/Callout.astro";
+import { PAGE_HERO_IMAGES } from "../../consts";
+
+export const prerender = true;
+
+const faqs = [
+  {
+    q: "Is an Advisory Appointments Committee (AAC) legally required for every NHS consultant radiologist post?",
+    a: "Under the National Health Service (Appointment of Consultants) Regulations 1996 (SI 1996/701), an AAC is a statutory requirement for substantive consultant appointments in traditional NHS Trusts in England. NHS Foundation Trusts are formally exempt from the 1996 Regulations, but national concordats and NHS governance expectations still lead almost all Foundation Trusts to convene an AAC including an independent Royal College of Radiologists (RCR) assessor.",
+  },
+  {
+    q: "Can I interview for a substantive consultant post before receiving my CCT?",
+    a: "Yes. Under the Appointment Regulations and standard NHS recruitment practice, specialty trainees may normally attend an AAC interview if they are within six months of their expected Certificate of Completion of Training (CCT) date at the time of interview, though they must hold GMC Specialist Register entry before taking up the substantive post.",
+  },
+  {
+    q: "What does the Royal College of Radiologists (RCR) assessor actually do?",
+    a: "Before advertisement, RCR Job Plan Advisers review the job description and indicative job plan for workload safety and appropriate DCC/SPA balance. On the interview day, the independent RCR assessor sits as a full voting member of the AAC panel to verify clinical and subspecialty competence, uphold national recruitment standards, and ensure objective, bias-free assessment.",
+  },
+  {
+    q: "What should I check before accepting a consultant radiologist job offer?",
+    a: "Request the final indicative job plan in writing before unconditional acceptance. Check total Programmed Activities (PAs), the DCC-to-SPA split, MDT preparation time, on-call frequency and availability supplement, pay-scale starting point (crediting prior consultant/locum/research experience where applicable), and whether RCR job description approval has been confirmed.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Consultant Radiologist Interviews (AAC) | Radiology Law"
+  description="The legal and RCR framework governing NHS consultant radiologist appointments: 1996 Appointment Regulations, AAC panel membership, job description approval, and preparation."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "NHS Employment", href: "/nhs-employment/" },
+    { name: "Consultant Interviews", href: "/nhs-employment/consultant-interviews/" },
+  ]}
+  faqs={faqs.map((item) => ({ question: item.q, answer: item.a }))}
+>
+  <PageHero
+    eyebrow="NHS employment · Appointments"
+    title="Consultant Radiologist Interviews (AAC)"
+    description="The statutory regulations, Advisory Appointments Committee structure, RCR oversight, and pre-offer due diligence governing substantive NHS consultant posts."
+    heroImage={PAGE_HERO_IMAGES["/nhs-employment/consultant-interviews"] || undefined}
+  />
+
+  <PageIntro
+    eyebrow="Consultant appointments"
+    paragraphs={[
+      "Substantive NHS consultant appointments are not ordinary job interviews. They are governed by statutory appointment regulations, GMC Specialist Register rules, and independent Royal College scrutiny.",
+      "Understanding how the Advisory Appointments Committee (AAC) works—and what the RCR checks before a post is even advertised—helps candidates prepare effectively and scrutinise job offers before signing.",
+    ]}
+    contents={[
+      { href: "#statutory-framework", label: "Statutory basis & eligibility" },
+      { href: "#aac-panel", label: "The AAC panel & RCR role" },
+      { href: "#preparation-and-offer", label: "Preparation & pre-offer checks" },
+      { href: "#faqs", label: "Common questions" },
+    ]}
+    audience="Written for senior radiology trainees, fellows, locum consultants, and panel members."
+    reviewed="December 2026"
+  />
+
+  <!-- PART I: STATUTORY FRAMEWORK -->
+  <div class="part-bg" style="--accent: #64748b;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part I
+        <span class="part-mark-label-sub">Statutory basis</span>
+      </span>
+    </div>
+
+    <Section
+      id="statutory-framework"
+      index="01"
+      eyebrow="Part I"
+      title="Statutory Basis &amp; Eligibility"
+      lead="Why substantive consultant posts require an AAC and Specialist Register entry."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">1996 Appointment Regulations (SI 1996/701)</h3>
+          <p class="para-sm">
+            In England, the <em>National Health Service (Appointment of Consultants)
+            Regulations 1996</em> (as amended) require traditional NHS Trusts to
+            establish a formally constituted <strong>Advisory Appointments
+            Committee (AAC)</strong> to assess applicants and recommend a candidate
+            for substantive consultant appointment. Separate statutory rules apply in
+            Wales, Scotland, and Northern Ireland.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">NHS Foundation Trusts</h3>
+          <p class="para-sm">
+            NHS Foundation Trusts are formally exempt from the 1996 Regulations.
+            However, under national governance concordats and standard NHS
+            recruitment practice, Foundation Trusts almost universally mirror the
+            AAC model—retaining an independent lay chair and a Royal College
+            assessor to safeguard clinical standards and fairness.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">GMC Specialist Register &amp; 6-month CCT rule</h3>
+          <p class="para-sm">
+            A candidate cannot take up a substantive consultant post unless their
+            name is on the <strong>GMC Specialist Register</strong> in Clinical
+            Radiology (via CCT or Portfolio Pathway / CESR). Trainees may normally
+            be interviewed by an AAC if they are within <strong>six months</strong>
+            of their expected CCT date at the time of interview, conditional on
+            register entry before starting.
+          </p>
+        </div>
+      </div>
+
+      <Callout tone="key" title="Locum vs substantive appointments">
+        <p class="para-sm">
+          Fixed-term locum consultant appointments (typically up to 6–12 months)
+          generally sit outside the formal AAC requirement. Accepting a locum
+          post does not bypass the need for an AAC if you later apply for a
+          substantive permanent role.
+        </p>
+      </Callout>
+    </Section>
+  </div>
+
+  <!-- PART II: AAC PANEL & RCR ROLE -->
+  <div class="part-bg" style="--accent: #5a8a6e;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part II
+        <span class="part-mark-label-sub">AAC &amp; RCR</span>
+      </span>
+    </div>
+
+    <Section
+      id="aac-panel"
+      index="02"
+      eyebrow="Part II"
+      title="The AAC Panel &amp; Role of the RCR"
+      lead="Composition, job description scrutiny, and objective scoring."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Standard five-member AAC composition</h3>
+          <p class="para-sm">
+            To be properly constituted under the Regulations, a core AAC panel
+            typically comprises five members:
+          </p>
+          <ul class="list mt-2">
+            <li><strong>Lay Chair:</strong> usually the Trust Chair or a Non-Executive Director, responsible for procedural fairness and equal opportunities.</li>
+            <li><strong>Chief Executive:</strong> or a nominated senior executive deputy.</li>
+            <li><strong>Medical Director:</strong> or a medically qualified deputy.</li>
+            <li><strong>Specialty Consultant:</strong> a substantive consultant radiologist from the employing Trust.</li>
+            <li><strong>Independent RCR Assessor:</strong> a senior Fellow nominated by the Royal College of Radiologists to provide external quality assurance.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Pre-advertisement RCR job description approval</h3>
+          <p class="para-sm">
+            Before a substantive post is advertised, <strong>RCR Job Plan Advisers
+            (JPAs)</strong> review the draft job description and indicative job plan.
+            They check that the Direct Clinical Care (DCC) and Supporting
+            Professional Activities (SPA) split, subspecialty expectations, and
+            on-call commitments are realistic and safe. If a post is advertised
+            without RCR approval, ask why during your pre-interview visit.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Appointability, scoring, and Equality Act duties</h3>
+          <p class="para-sm">
+            The AAC assesses each candidate strictly against the published job
+            description and person specification, subject to the
+            <em>Equality Act 2010</em>. The panel first determines which candidates
+            are <strong>appointable</strong> (meeting the threshold for safe
+            consultant practice) and then recommends the preferred candidate. A
+            panel can decline to appoint anyone—even a sole internal locum—if no
+            candidate meets the required standard.
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART III: PREPARATION & PRE-OFFER CHECKS -->
+  <div class="part-bg" style="--accent: #7a8b99;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part III
+        <span class="part-mark-label-sub">Preparation</span>
+      </span>
+    </div>
+
+    <Section
+      id="preparation-and-offer"
+      index="03"
+      eyebrow="Part III"
+      title="Radiology Preparation &amp; Pre-Offer Due Diligence"
+      lead="Treating the pre-interview visit and offer review as bilateral due diligence."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Pre-interview departmental visits</h3>
+          <p class="para-sm">
+            A pre-interview visit (to the Clinical Director, future consultant
+            colleagues, and radiology management) is essential. Probe reporting
+            backlogs, outsourcing reliance, scanner capacity and age, MDT load
+            (including preparation time), interventional cover, and how new
+            consultants are mentored during their first year.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">High-yield radiology interview themes</h3>
+          <ul class="list">
+            <li><strong>Clinical governance &amp; discrepancy learning:</strong> running or contributing to REALM / discrepancy meetings, handling serious incidents, and Duty of Candour (see <a href="/medicolegal-fundamentals" class="underline underline-offset-4">Medicolegal Fundamentals</a>).</li>
+            <li><strong>Radiation safety &amp; legislation:</strong> IR(ME)R 2017 and the 2024 Amendment Regulations, justification/authorisation boundaries, and critical/unexpected finding escalation (see <a href="/radiology-legislation" class="underline underline-offset-4">Radiology Legislation</a>).</li>
+            <li><strong>Service pressures &amp; innovation:</strong> tackling waiting lists safely, appropriate use of teleradiology, AI triage governance, and business-case development.</li>
+            <li><strong>Leadership &amp; conflict resolution:</strong> managing difficult MDT disagreements, supporting trainees, and raising patient-safety concerns constructively.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Checking the offer before accepting</h3>
+          <p class="para-sm">
+            Before unconditionally accepting an offer, obtain the written contract
+            and indicative job plan. Confirm total PAs, protected SPA time,
+            whether MDT preparation is explicitly timetabled, on-call category and
+            frequency, and starting pay-threshold recognition for prior
+            consultant-level or academic experience.
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART IV: FAQS -->
+  <div class="part-bg" style="--accent: #6b8fa1;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part IV
+        <span class="part-mark-label-sub">FAQs</span>
+      </span>
+    </div>
+
+    <Section
+      id="faqs"
+      index="04"
+      eyebrow="Reference"
+      title="Common Questions"
+    >
+      <div class="entry-list">
+        {
+          faqs.map((item) => (
+            <div class="entry">
+              <h3 class="entry-title">{item.q}</h3>
+              <p class="para-sm">{item.a}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <Callout tone="caution" title="Scope &amp; disclaimer">
+        <p class="para-sm">
+          This guide reflects standard practice in England under SI 1996/701 and
+          RCR guidance and is for general reference only, not formal legal advice.
+        </p>
+      </Callout>
+
+      <nav aria-label="In this section" class="mt-8 divider-strong pt-4 text-sm">
+        <p class="meta-label mb-2">In this section</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/nhs-employment" class="underline underline-offset-4">NHS Employment hub</a>
+          <a href="/nhs-employment/job-planning" class="underline underline-offset-4">Job planning &amp; appeals</a>
+          <a href="/nhs-employment/employment-law" class="underline underline-offset-4">Employment law &amp; MHPS</a>
+          <a href="/nhs-employment/teleradiology" class="underline underline-offset-4">Working in teleradiology</a>
+        </div>
+      </nav>
+    </Section>
+  </div>
+</BaseLayout>

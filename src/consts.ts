@@ -30,6 +30,7 @@ export const NAVIGATION_LINKS = [
 	{ href: "/medicolegal-fundamentals", label: "Medicolegal Fundamentals" },
 	{ href: "/radiology-legislation", label: "Radiology Legislation" },
 	{ href: "/recent-developments", label: "Recent Developments" },
+	{ href: "/nhs-employment", label: "NHS Employment" },
 	{ href: "/free-dicom-viewer", label: "DICOM Viewer" },
 	{ href: "/about", label: "About" },
 ] as const;
@@ -71,6 +72,7 @@ export const BLOG_CATEGORIES = [
 	{ id: "practice", label: "Practice and Procedure" },
 	{ id: "regulation", label: "Regulation" },
 	{ id: "case-law", label: "Case Law" },
+	{ id: "employment", label: "Employment & Teleradiology" },
 ] as const;
 
 // Flat palette of muted marker colours used on the dot indicators in the
@@ -87,6 +89,7 @@ export const CATEGORY_MARKERS: Record<string, string> = {
 	practice: "#7a8b99",
 	regulation: "#9a7e59",
 	"case-law": "#5a8a6e",
+	employment: "#6e8898",
 };
 
 export const DEMO_PORTAL_ACCOUNT = {
@@ -137,6 +140,11 @@ export const PAGE_HERO_IMAGES: Record<string, string | null> = {
 	"/medicolegal-fundamentals": "/images/consult-room.jpg",
 	"/radiology-legislation": "/images/pexels-shvetsa-4225925.jpg",
 	"/recent-developments": "/images/pexels-cottonbro-5723881.jpg",
+	"/nhs-employment": "/images/oxford_medieval_corridor.jpg",
+	"/nhs-employment/consultant-interviews": "/images/consult-room.jpg",
+	"/nhs-employment/job-planning": "/images/reporting-room.jpg",
+	"/nhs-employment/employment-law": "/images/oxford_bookshop.jpg",
+	"/nhs-employment/teleradiology": "/images/pexels-cottonbro-5723878.jpg",
 	"/free-dicom-viewer": "/images/pexels-valery-arispe-2149327983-34170810.jpg",
 	"/how-to-use-the-dicom-viewer": "/images/pexels-valery-arispe-2149327983-34170810.jpg",
 	"/about": "/images/pexels-tima-miroshnichenko-5452281.jpg",
@@ -179,6 +187,18 @@ export const SITEMAP = [
 		pages: [
 			{ href: "/medicolegal-fundamentals", label: "Medicolegal law", description: "Standard of care, consent, causation and candour." },
 			{ href: "/radiology-legislation", label: "Legislation", description: "IR(ME)R, IRR17, the communication duty and EPR16." },
+		],
+	},
+	{
+		id: "employment",
+		title: "NHS employment & teleradiology",
+		description: "Consultant appointments, job planning, NHS employment law and remote reporting.",
+		pages: [
+			{ href: "/nhs-employment", label: "NHS employment overview", description: "Hub for UK consultant employment and teleradiology guidance." },
+			{ href: "/nhs-employment/consultant-interviews", label: "Consultant interviews (AAC)", description: "1996 Appointment Regulations, AAC panels and RCR assessors." },
+			{ href: "/nhs-employment/job-planning", label: "Job planning & appeals", description: "2003 Contract, DCC/SPA splits, Schedule 9 and Schedule 4 appeals." },
+			{ href: "/nhs-employment/employment-law", label: "Employment law & MHPS", description: "MHPS, Conduct vs Capability, ERA 2025, PIDA and Equality Act." },
+			{ href: "/nhs-employment/teleradiology", label: "Working in teleradiology", description: "IR35, Schedule 9 conflicts, indemnity/CNST, RCR standards and IR(ME)R 2024." },
 		],
 	},
 	{

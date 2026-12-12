@@ -1,0 +1,430 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Section from "../../components/Section.astro";
+import Callout from "../../components/Callout.astro";
+import { PAGE_HERO_IMAGES } from "../../consts";
+
+export const prerender = true;
+
+const faqs = [
+  {
+    q: "How many hours is a Programmed Activity (PA) under the 2003 NHS Consultant Contract?",
+    a: "In England, a standard full-time consultant contract comprises 10 Programmed Activities (PAs) per week. One PA has a timetabled value of 4 hours during standard hours (07:00–19:00 Monday to Friday) or 3 hours during premium time (19:00–07:00 Monday to Friday, weekends, and bank holidays).",
+  },
+  {
+    q: "Can an NHS Trust unilaterally impose a reduced SPA allocation or extra reporting sessions?",
+    a: "No. Under the 2003 Contract and RCR job planning guidance, job planning is an annual, collaborative, and mutually agreed process. If agreement cannot be reached, the Trust cannot simply enforce disputed changes without following the Schedule 4 mediation and appeal procedure, and the consultant continues under their existing agreed job plan without pay-progression detriment pending resolution.",
+  },
+  {
+    q: "What are the deadlines for Schedule 4 job plan mediation and appeals?",
+    a: "Under Schedule 4 of the 2003 Terms and Conditions, if local discussions fail to reach agreement, the consultant should normally submit a written request for mediation to the Medical Director within two weeks. If mediation fails, a formal appeal should normally be lodged with the Chief Executive within two weeks of the mediation outcome letter, with an appeal panel convened within four weeks.",
+  },
+  {
+    q: "Does Schedule 9 require me to declare external teleradiology work in my job plan?",
+    a: "Yes. Schedule 9 and the NHS Code of Conduct for Private Practice require consultants to disclose external private professional or fee-paying services—including commercial teleradiology—on appointment and during annual job plan reviews, ensuring no conflict of interest or detriment to NHS commitments.",
+  },
+  {
+    q: "Can a Trust cut my Programmed Activities or force me onto weekend shifts without agreement?",
+    a: "Core 10 PAs and core working patterns cannot simply be varied unilaterally without agreement or proper organisational-change consultation (whereas Additional PAs above 10 can normally be terminated on contractual notice, typically 3 months). Under the Employment Rights Act 2025, dismissing a consultant for refusing 'restricted variations'—such as pay cuts, reduced hours, or moves from weekday to weekend/night working—is automatically unfair unless strict financial-viability exceptions apply.",
+  },
+  {
+    q: "What should I do if a Trust tries to impose a job plan or rota change during an organisational restructure?",
+    a: "Do not silently comply, as working to an imposed change without objection can be treated as implied acceptance. Put your objection in writing stating that you are 'working under protest while reserving all contractual and statutory rights', use Schedule 4 mediation/appeal for individual job plan disputes, and escalate departmental or contractual changes immediately to the Local Negotiating Committee (LNC) and BMA.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Radiology Job Planning & Schedule 4 Appeals | Radiology Law"
+  description="NHS Consultant Contract (2003) and RCR job planning guidance: DCC/SPA splits, Schedule 4 appeals, Trust-driven job plan changes, LNC consultation, ERA 2025 fire-and-rehire rules, and Schedule 9."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "NHS Employment", href: "/nhs-employment/" },
+    { name: "Job Planning", href: "/nhs-employment/job-planning/" },
+  ]}
+  faqs={faqs.map((item) => ({ question: item.q, answer: item.a }))}
+>
+  <PageHero
+    eyebrow="NHS employment · Job planning"
+    title="Radiology Job Planning &amp; Schedule 4 Appeals"
+    description="The 2003 NHS Consultant Contract, RCR job planning standards, evidencing uncounted radiology workload, Schedule 9, and formal mediation and appeal rights."
+    heroImage={PAGE_HERO_IMAGES["/nhs-employment/job-planning"] || undefined}
+  />
+
+  <PageIntro
+    eyebrow="Contract &amp; workload"
+    paragraphs={[
+      "Job planning translates the 2003 NHS Consultant Contract into safe, sustainable weekly work. In clinical radiology, disputes routinely centre on reporting expectations, uncounted MDT preparation, acute interruptions, and eroding Supporting Professional Activities (SPA) time.",
+      "This guide sets out the contractual structure in England, the Royal College of Radiologists (RCR) principles, and the formal Schedule 4 safeguards if negotiations break down.",
+    ]}
+    contents={[
+      { href: "#contract-structure", label: "2003 Consultant Contract structure" },
+      { href: "#rcr-guidance", label: "RCR radiology guidance & diarying" },
+      { href: "#disputes-and-appeals", label: "Mediation & Schedule 4 appeals" },
+      { href: "#organisational-change", label: "Trust-driven & organisational changes" },
+      { href: "#private-practice-schedule-9", label: "Private practice & Schedule 9" },
+      { href: "#faqs", label: "Common questions" },
+    ]}
+    audience="Written for NHS consultant radiologists, clinical leads, and BMA representatives."
+    reviewed="December 2026"
+  />
+
+  <!-- PART I: 2003 CONTRACT STRUCTURE -->
+  <div class="part-bg" style="--accent: #64748b;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part I
+        <span class="part-mark-label-sub">2003 Contract</span>
+      </span>
+    </div>
+
+    <Section
+      id="contract-structure"
+      index="01"
+      eyebrow="Part I"
+      title="The 2003 NHS Consultant Contract (England)"
+      lead="Programmed Activities, activity categories, and emergency on-call commitments."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Programmed Activities (PAs) &amp; premium time</h3>
+          <p class="para-sm">
+            A full-time consultant job plan is built around <strong>10 PAs</strong>
+            per week. Each PA is <strong>4 hours</strong> during standard hours
+            (07:00–19:00 Monday to Friday) or <strong>3 hours</strong> during
+            premium time (19:00–07:00 Monday to Friday, weekends, and bank holidays).
+            Less-than-full-time contracts scale pro rata, while additional PAs
+            above 10 (APA) are agreed separately and normally attract a shorter
+            notice period for termination.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">The four contractual activity categories</h3>
+          <ul class="list">
+            <li><strong>Direct Clinical Care (DCC):</strong> work directly relating to patient care—diagnostic reporting, ultrasound and interventional lists, MDT meetings (including preparation), acute/hot reporting, vettings/protocolling, and patient-related clinical administration.</li>
+            <li><strong>Supporting Professional Activities (SPA):</strong> activities underpinning clinical quality—CPD, annual appraisal and revalidation, clinical audit and discrepancy meetings (REALM), research, and undergraduate/postgraduate teaching.</li>
+            <li><strong>Additional NHS Responsibilities:</strong> formal roles such as Clinical Director, College Tutor, Governance Lead, or IR(ME)R Lead.</li>
+            <li><strong>External Duties:</strong> work for bodies such as the RCR, GMC, or Royal Colleges, agreed in advance.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Predictable vs unpredictable on-call work</h3>
+          <p class="para-sm">
+            Emergency work arising on call must be counted accurately within DCC
+            PAs (based on prospective diary evidence for unpredictable call-outs or
+            remote reporting), alongside the contractual <strong>on-call availability
+            supplement</strong> (Category A where prompt attendance/intervention is
+            required; Category B where advice or later attendance suffices, scaled
+            by rota frequency).
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART II: RCR GUIDANCE -->
+  <div class="part-bg" style="--accent: #5a8a6e;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part II
+        <span class="part-mark-label-sub">RCR guidance</span>
+      </span>
+    </div>
+
+    <Section
+      id="rcr-guidance"
+      index="02"
+      eyebrow="Part II"
+      title="RCR Radiology Job Planning Principles"
+      lead="Balancing clinical demand against safe reporting capacity and revalidation."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Annual, collaborative negotiation</h3>
+          <p class="para-sm">
+            RCR guidance emphasises that job planning is a <strong>collaborative
+            and negotiated</strong> annual process between the consultant and the
+            clinical lead—not a unilateral instruction. Objectives should be
+            realistic, measurable, and backed by departmental IT, secretarial, and
+            radiographer support.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Radiology-specific workload pressures</h3>
+          <ul class="list">
+            <li><strong>MDT meetings:</strong> timetabled PAs must recognise both meeting attendance and the substantial pre-MDT image review and preparation time.</li>
+            <li><strong>Interruptions &amp; "hot" queries:</strong> duty radiologist sessions, vetting requests, and urgent clinician enquiries erode cold-reporting throughput and should be explicitly separated into duty/acute PAs.</li>
+            <li><strong>Protected SPA time:</strong> RCR guidance resists stripping SPA below what is genuinely required for GMC revalidation, REALM discrepancy learning, and trainee supervision (commonly 1.5–2.5 PAs for full-time consultants with educational/governance roles).</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Evidencing work with prospective diaries</h3>
+          <p class="para-sm">
+            Where actual hours regularly exceed agreed PAs, anecdotal complaints
+            rarely persuade Trust management. Keep a contemporaneous <strong>4-to-6-week
+            prospective work diary</strong> (recording reporting sessions,
+            out-of-hours calls, MDT prep, vetting, and clinical admin) alongside
+            PACS/RIS activity data ahead of your annual review.
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART III: MEDIATION & SCHEDULE 4 APPEALS -->
+  <div class="part-bg" style="--accent: #7a8b99;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part III
+        <span class="part-mark-label-sub">Schedule 4</span>
+      </span>
+    </div>
+
+    <Section
+      id="disputes-and-appeals"
+      index="03"
+      eyebrow="Part III"
+      title="Disagreements, Mediation &amp; Schedule 4 Appeals"
+      lead="Your contractual safety net when job plan negotiations fail."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Stage 1: Formal mediation</h3>
+          <p class="para-sm">
+            If discussions with your Clinical Director or manager reach impasse,
+            register a formal failure to agree and request <strong>mediation</strong>
+            in writing to the Medical Director (normally within <strong>two
+            weeks</strong>). An independent senior mediator meets separately and
+            jointly with both sides to seek a compromise based on your work diary
+            and RCR guidance.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Stage 2: Formal Schedule 4 appeal panel</h3>
+          <p class="para-sm">
+            If mediation fails, you may lodge a formal <strong>Schedule 4
+            appeal</strong> with the Chief Executive (normally within two weeks of
+            receiving the mediation outcome). The Trust must convene an appeal
+            panel (typically within four weeks) comprising:
+          </p>
+          <ul class="list mt-2">
+            <li>A chair nominated by the employer;</li>
+            <li>A panel member nominated by the consultant (often supported by the BMA);</li>
+            <li>An independent third member drawn from the nationally agreed list (NHS Employers / BMA).</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">The no-detriment principle</h3>
+          <p class="para-sm">
+            While a job plan is under active mediation or Schedule 4 appeal, you
+            continue working to your <strong>existing agreed job plan</strong> (or
+            agreed interim terms) and must suffer <strong>no detriment</strong> to
+            pay progression.
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART IV: TRUST-DRIVEN JOB PLAN & ORGANISATIONAL CHANGES -->
+  <div class="part-bg" style="--accent: #a05c5c;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part IV
+        <span class="part-mark-label-sub">Org change</span>
+      </span>
+    </div>
+
+    <Section
+      id="organisational-change"
+      index="04"
+      eyebrow="Part IV"
+      title="Trust-Driven Job Plan &amp; Organisational Changes"
+      lead="Dealing with unilateral variations, LNC consultation, fire-and-rehire restrictions, and working under protest."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Core 10 PAs vs Additional PAs (APAs) &amp; common flashpoints</h3>
+          <p class="para-sm">
+            When an NHS Trust seeks to reshape a radiology service—for example,
+            imposing 7-day or late-evening reporting, consolidating cross-site
+            on-call hubs, cutting departmental SPA time, or moving a consultant's
+            base hospital—the starting point is the distinction between
+            <strong>core 10 PAs</strong> and <strong>Additional PAs (APAs)</strong>:
+          </p>
+          <ul class="list mt-2">
+            <li><strong>Core 10 PAs &amp; core terms:</strong> cannot be reduced or shifted unilaterally into premium/weekend hours without mutual agreement or formal contractual variation procedures.</li>
+            <li><strong>Additional PAs (above 10):</strong> are normally separate arrangements terminable by either party on notice (typically 3 months—always check the exact wording of your contract and APA letter).</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Management of Change &amp; LNC collective consultation</h3>
+          <p class="para-sm">
+            Service-wide restructuring engages the Trust's <strong>Organisational
+            Change / Management of Change policy</strong> and formal consultation
+            with the <strong>Local Negotiating Committee (LNC)</strong> and BMA.
+            Expect a written business case, clinical rationale, Equality Impact
+            Assessment (EQIA), and meaningful consultation before decisions are
+            finalised. Where a Trust proposes dismissing or materially varying
+            contracts of <strong>20 or more employees</strong> at an establishment
+            within 90 days, statutory collective consultation under <strong>s.188
+            TULRCA 1992</strong> applies (minimum 30 days for 20–99 staff; 45 days
+            for 100+).
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">"Fire and rehire" &amp; the Employment Rights Act 2025</h3>
+          <p class="para-sm">
+            Under the <strong>Employment Rights Act 2025</strong>, core contractual
+            terms—including pay, pensions, total hours, leave entitlement, and
+            major shift-pattern changes (such as moves between weekday and
+            weekend or day and night working)—are protected as
+            <strong>"restricted variations"</strong>:
+          </p>
+          <ul class="list mt-2">
+            <li><strong>Automatic unfair dismissal:</strong> dismissing (or replacing) a consultant for refusing to accept a restricted variation is <strong>automatically unfair</strong> unless the Trust proves exceptional financial difficulties threatening its core viability <em>and</em> no reasonable alternative—routine NHS cost-improvement programmes do not meet this threshold.</li>
+            <li><strong>Code of Practice uplift:</strong> unreasonable failure to follow the statutory <em>Code of Practice on Dismissal and Re-engagement</em> exposes the Trust to up to a <strong>25% uplift</strong> on Employment Tribunal compensation.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Redundancy, suitable alternative roles &amp; pay protection</h3>
+          <p class="para-sm">
+            Where posts are genuinely deleted or merged in a restructure, review
+            any <strong>Suitable Alternative Employment (SAE)</strong> offer
+            carefully—you have a statutory <strong>4-week trial period</strong>
+            to assess an alternative role without losing redundancy rights if it
+            proves unsuitable. Check Trust <strong>pay-protection policies</strong>
+            if on-call supplements or leadership allowances are affected, and note
+            the statutory <strong>18-month priority protection</strong> for
+            consultants who are pregnant or returning from maternity, adoption, or
+            qualifying shared parental leave (see <a href="/nhs-employment/employment-law#parental-rights" class="underline underline-offset-4">Parental Rights &amp; Leave</a>).
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Practical playbook: "working under protest" &amp; escalation</h3>
+          <ul class="list">
+            <li><strong>Do not silently comply:</strong> working to a unilaterally imposed rota or job plan without written objection risks implied acceptance of the varied contract over time.</li>
+            <li><strong>Object in writing:</strong> write promptly to your Clinical Director and HR stating that you do not consent to the variation and are <strong>"working under protest while reserving all contractual and statutory rights"</strong>.</li>
+            <li><strong>Use the right channel:</strong> pursue Schedule 4 mediation/appeal for individual job planning disagreements, but escalate department-wide or contractual changes immediately to the <strong>LNC and BMA</strong>—and always take legal/BMA advice before considering resignation or constructive dismissal.</li>
+          </ul>
+        </div>
+      </div>
+
+      <Callout tone="key" title="Individual job plan vs organisational change">
+        <p class="para-sm">
+          Schedule 4 mediation and appeal panels resolve annual job-planning
+          disagreements (PA totals, SPA time, diary evidence). They are not a
+          substitute for LNC collective consultation where a Trust attempts to
+          alter underlying contractual terms across a department.
+        </p>
+      </Callout>
+    </Section>
+  </div>
+
+  <!-- PART V: SCHEDULE 9 -->
+  <div class="part-bg" style="--accent: #8b7499;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part V
+        <span class="part-mark-label-sub">Schedule 9</span>
+      </span>
+    </div>
+
+    <Section
+      id="private-practice-schedule-9"
+      index="05"
+      eyebrow="Part V"
+      title="Private Practice &amp; Schedule 9 Obligations"
+      lead="Boundaries between NHS commitments, private practice, and external teleradiology."
+    >
+      <p class="para">
+        Schedule 9 of the 2003 Contract and the NHS <em>Code of Conduct for Private
+        Practice</em> govern private and fee-paying work undertaken by NHS
+        consultants:
+      </p>
+      <ul class="list">
+        <li><strong>Primacy of NHS commitments:</strong> private work must not conflict with, or cause detriment to, NHS patients, waiting lists, or timetabled PAs.</li>
+        <li><strong>Mandatory disclosure:</strong> all regular private practice and external reporting commitments (including commercial teleradiology) must be declared on appointment and at annual job plan review.</li>
+        <li><strong>Offering spare capacity:</strong> consultants wishing to retain full pay-progression eligibility while undertaking private practice must adhere to Schedule 9 rules regarding offering an additional PA (the "11th PA") where required.</li>
+        <li><strong>No use of NHS time or infrastructure:</strong> private work must never occur during NHS DCC/SPA sessions or NHS on-call shifts, nor use NHS PACS/IT without formal Trust agreement. See <a href="/nhs-employment/teleradiology" class="underline underline-offset-4">Working in Teleradiology</a> for full detail.</li>
+      </ul>
+    </Section>
+  </div>
+
+  <!-- PART VI: FAQS -->
+  <div class="part-bg" style="--accent: #6b8fa1;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part VI
+        <span class="part-mark-label-sub">FAQs</span>
+      </span>
+    </div>
+
+    <Section
+      id="faqs"
+      index="06"
+      eyebrow="Reference"
+      title="Common Questions"
+    >
+      <div class="entry-list">
+        {
+          faqs.map((item) => (
+            <div class="entry">
+              <h3 class="entry-title">{item.q}</h3>
+              <p class="para-sm">{item.a}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <Callout tone="caution" title="Scope &amp; disclaimer">
+        <p class="para-sm">
+          This summary reflects the 2003 Consultant Contract in England; Scotland,
+          Wales, and Northern Ireland have distinct contractual schedules. Nothing
+          here constitutes formal legal advice—consult the BMA or an employment
+          solicitor before initiating a formal dispute.
+        </p>
+      </Callout>
+
+      <nav aria-label="In this section" class="mt-8 divider-strong pt-4 text-sm">
+        <p class="meta-label mb-2">In this section</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/nhs-employment" class="underline underline-offset-4">NHS Employment hub</a>
+          <a href="/nhs-employment/consultant-interviews" class="underline underline-offset-4">Consultant interviews (AAC)</a>
+          <a href="/nhs-employment/employment-law" class="underline underline-offset-4">Employment law &amp; MHPS</a>
+          <a href="/nhs-employment/teleradiology" class="underline underline-offset-4">Working in teleradiology</a>
+        </div>
+      </nav>
+    </Section>
+  </div>
+</BaseLayout>

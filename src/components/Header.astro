@@ -41,12 +41,12 @@ const navLinkClass = (href: string) =>
 
                 <!-- Desktop nav — hidden on mobile, sits next to logo on desktop -->
                 <nav class="header-nav header-nav-spaced" aria-label="Primary">
-                    <div class="flex items-center gap-x-6">
+                    <div class="flex items-center gap-x-4 2xl:gap-x-5">
                         {
                             NAVIGATION_LINKS.map((link) => (
                                 <a
                                     href={link.href}
-                                    class:list={[navLinkClass(link.href)]}
+                                    class:list={[navLinkClass(link.href), "whitespace-nowrap"]}
                                 >
                                     {link.label}
                                 </a>

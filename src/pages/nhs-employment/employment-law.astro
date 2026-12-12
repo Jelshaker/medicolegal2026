@@ -1,0 +1,397 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Section from "../../components/Section.astro";
+import Callout from "../../components/Callout.astro";
+import { PAGE_HERO_IMAGES } from "../../consts";
+
+export const prerender = true;
+
+const faqs = [
+  {
+    q: "What is MHPS and does it apply to my NHS Trust?",
+    a: "Maintaining High Professional Standards in the Modern NHS (MHPS) is the mandatory national framework in England for handling concerns about the conduct, capability, or health of NHS doctors and dentists. NHS Trusts incorporate its procedures into local policies, and NHS Resolution's Practitioner Performance Advice (PPA) oversees national advisory support.",
+  },
+  {
+    q: "Why does the distinction between Conduct and Capability matter so much under MHPS?",
+    a: "Conduct concerns (Part III) address behavioural or disciplinary misconduct, whereas capability concerns (Part IV) address clinical performance and require structured assessment, remediation, and support—and health issues (Part V) require occupational health involvement. Mislabelling clinical capability or ill health as misconduct to pursue a fast-track dismissal regularly renders a dismissal unfair.",
+  },
+  {
+    q: "How does the Employment Rights Act 2025 affect NHS doctors?",
+    a: "Under the Employment Rights Act 2025 implementation roadmap, the qualifying service period for ordinary unfair dismissal is scheduled to reduce from two years to six months (effective 1 January 2027), alongside removal of the statutory cap on unfair dismissal compensatory awards and stronger protections for whistleblowing and harassment prevention.",
+  },
+  {
+    q: "What is the time limit for bringing an Employment Tribunal claim?",
+    a: "Most Employment Tribunal claims (including unfair dismissal, discrimination, and whistleblowing detriment) are subject to a strict primary limitation period of three months minus one day from the effective date of termination or act complained of, paused only by mandatory ACAS Early Conciliation.",
+  },
+  {
+    q: "What Occupational Maternity Pay (OMP) do NHS consultants receive and how does IRR17 protect pregnant radiologists?",
+    a: "With 12 months of continuous NHS service by the 11th week before the Expected Week of Childbirth (and an intention to return for at least 3 months), consultants receive 8 weeks at full pay, 18 weeks at half pay plus SMP/MA, 13 weeks at SMP/MA only, and 13 weeks unpaid. Once pregnancy is declared in writing, IRR17 requires an individual radiation risk assessment limiting foetal dose to 1 mSv for the remainder of the pregnancy—typically meaning temporary reallocation away from fluoroscopy, interventional radiology, or nuclear medicine lists on full pay.",
+  },
+  {
+    q: "How do Neonatal Care Leave and extended redundancy protection work for NHS doctors?",
+    a: "For babies admitted to neonatal care within the first 28 days of life for 7 or more continuous days, Neonatal Care Leave (in force from 6 April 2025) provides a day-one right to up to 12 weeks of additional leave on top of maternity, paternity, or adoption leave. Separately, enhanced redundancy protection (priority for suitable alternative employment) runs from notification of pregnancy through 18 months from birth or adoption placement.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="NHS Consultant Employment Law & MHPS | Radiology Law"
+  description="Key contractual and statutory employment law for NHS doctors: MHPS, Conduct vs Capability, Employment Rights Act 2025, parental leave and IRR17 pregnancy protection, whistleblowing, and Equality Act rights."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "NHS Employment", href: "/nhs-employment/" },
+    { name: "Employment Law in the NHS", href: "/nhs-employment/employment-law/" },
+  ]}
+  faqs={faqs.map((item) => ({ question: item.q, answer: item.a }))}
+>
+  <PageHero
+    eyebrow="NHS employment · Employment law"
+    title="Employment Law in the NHS"
+    description="Maintaining High Professional Standards (MHPS), Conduct vs Capability, statutory unfair dismissal and whistleblowing protections, and managing parallel GMC scrutiny."
+    heroImage={PAGE_HERO_IMAGES["/nhs-employment/employment-law"] || undefined}
+  />
+
+  <PageIntro
+    eyebrow="Contractual &amp; statutory framework"
+    paragraphs={[
+      "NHS consultant employment sits on two overlapping tracks: internal contractual procedures—principally Maintaining High Professional Standards (MHPS)—and general UK statutory employment law enforceable in the Employment Tribunal.",
+      "Understanding how those tracks interact—especially the boundary between clinical discrepancy learning, capability remediation, disciplinary misconduct, and protected disclosures—is vital for both consultants and clinical leaders.",
+    ]}
+    contents={[
+      { href: "#mhps", label: "Maintaining High Professional Standards (MHPS)" },
+      { href: "#statutory-rights", label: "Statutory employment rights" },
+      { href: "#parental-rights", label: "Parental rights, leave & pregnancy safety" },
+      { href: "#practical-protections", label: "Practical protections & time limits" },
+      { href: "#faqs", label: "Common questions" },
+    ]}
+    audience="Written for NHS consultants, specialty doctors, clinical directors, and legal advisers."
+    reviewed="December 2026"
+  />
+
+  <!-- PART I: MHPS -->
+  <div class="part-bg" style="--accent: #a05c5c;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part I
+        <span class="part-mark-label-sub">MHPS</span>
+      </span>
+    </div>
+
+    <Section
+      id="mhps"
+      index="01"
+      eyebrow="Part I"
+      title="Maintaining High Professional Standards (MHPS)"
+      lead="The mandatory NHS England framework for conduct, capability, and health concerns."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Case Manager, Case Investigator &amp; PPA</h3>
+          <p class="para-sm">
+            When a concern arises about a doctor or dentist, MHPS requires an
+            independent <strong>Case Manager</strong> (typically the Medical
+            Director or a senior nominee) to decide whether a formal
+            investigation is warranted and to appoint a separate <strong>Case
+            Investigator</strong>. NHS Trusts are expected to seek early advice
+            from NHS Resolution's <strong>Practitioner Performance Advice
+            (PPA)</strong> service, particularly before restricting practice or
+            excluding a consultant.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Exclusion from work is a last resort</h3>
+          <p class="para-sm">
+            Under MHPS Part II, formal exclusion from work must never be used
+            punitively or as an automatic reflex. It is lawful only where
+            essential to protect patients or prevent interference with an
+            investigation, must be strictly time-limited and formally reviewed at
+            regular intervals, and alternatives (such as targeted supervision or
+            temporary restriction of specific duties) must be considered first.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Conduct (Part III) vs Capability (Part IV) vs Health (Part V)</h3>
+          <ul class="list">
+            <li><strong>Conduct (Part III):</strong> addresses alleged behavioural, probity, or disciplinary breaches through a formal investigation and disciplinary panel.</li>
+            <li><strong>Capability (Part IV):</strong> addresses alleged clinical performance deficits and requires objective assessment (often with PPA input) and a structured remediation/action plan before dismissal can be contemplated.</li>
+            <li><strong>Health (Part V):</strong> addresses ill health impacting practice via confidential occupational health assessment and support.</li>
+          </ul>
+          <p class="para-sm mt-2">
+            A recurring error in Trust proceedings is mislabelling a clinical
+            capability or health issue as "misconduct" to bypass remediation—an
+            error that routinely leads to findings of unfair dismissal and
+            contractual breach.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Representation rights &amp; parallel GMC referrals</h3>
+          <p class="para-sm">
+            MHPS hearings carry career-defining consequences. Consultants should
+            insist on natural justice—clear Terms of Reference, full disclosure of
+            evidence, and proper accompaniment (BMA/union representative or, where
+            serious allegations or regulatory risk arise, legal representation as
+            permitted under Trust policy and recent case law). Because Trust
+            investigations often run alongside <strong>GMC / MPTS</strong>
+            referrals, statements prepared for internal MHPS interviews must be
+            coordinated carefully with your medical defence organisation.
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART II: STATUTORY RIGHTS -->
+  <div class="part-bg" style="--accent: #64748b;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part II
+        <span class="part-mark-label-sub">Statutory law</span>
+      </span>
+    </div>
+
+    <Section
+      id="statutory-rights"
+      index="02"
+      eyebrow="Part II"
+      title="Core Statutory Employment Protections"
+      lead="How UK employment legislation binds NHS employers alongside MHPS."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">Employment Rights Act 1996 &amp; Employment Rights Act 2025</h3>
+          <p class="para-sm">
+            Any dismissal following an MHPS process must satisfy the statutory
+            test of fairness under the <em>Employment Rights Act 1996</em> (a
+            potentially fair reason plus a fair, reasonable procedure). Under the
+            <strong>Employment Rights Act 2025</strong> implementation timetable,
+            the qualifying service threshold for ordinary unfair dismissal is due
+            to reduce from two years to <strong>six months from 1 January 2027</strong>,
+            and the statutory cap on compensatory awards is being removed—raising
+            financial exposure significantly for Trusts that mishandle probationary
+            or substantive dismissals.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Whistleblowing (Public Interest Disclosure Act 1998)</h3>
+          <p class="para-sm">
+            Doctors who make a qualifying disclosure in the reasonable belief that
+            it is in the public interest—such as reporting unsafe reporting
+            backlogs, unactioned critical findings, or defective imaging
+            equipment—enjoy statutory protection against detriment and automatic
+            unfair dismissal, with <strong>no qualifying service period</strong>
+            and <strong>uncapped compensation</strong>. Disclosures can be raised
+            internally (including via a Trust's Freedom to Speak Up Guardian) or to
+            prescribed regulators such as the CQC or GMC.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Equality Act 2010</h3>
+          <p class="para-sm">
+            Protects employees and applicants against direct/indirect
+            discrimination, harassment, and victimisation across protected
+            characteristics. Where a consultant has a disability (physical or
+            mental impairment with substantial, long-term adverse effect), the
+            Trust owes an active duty to make <strong>reasonable adjustments</strong>
+            (e.g. ergonomic reporting workstations, adjusted session loads, or
+            phased returns). Employers also owe a proactive legal duty to take
+            reasonable steps to prevent sexual harassment in the workplace.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Working Time Regulations 1998</h3>
+          <p class="para-sm">
+            Sets the 48-hour average weekly working-time limit (subject to
+            voluntary individual opt-out), daily and weekly rest entitlements, and
+            compensatory rest requirements following overnight on-call disturbance.
+          </p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART III: PARENTAL RIGHTS, LEAVE & PREGNANCY SAFETY -->
+  <div class="part-bg" style="--accent: #8b7499;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part III
+        <span class="part-mark-label-sub">Parental rights</span>
+      </span>
+    </div>
+
+    <Section
+      id="parental-rights"
+      index="03"
+      eyebrow="Part III"
+      title="Parental Rights, Family Leave &amp; Pregnancy Safety"
+      lead="NHS occupational family leave, IRR17 radiation adjustments in pregnancy, neonatal leave, and extended redundancy protection."
+    >
+      <div class="entry-list">
+        <div class="entry">
+          <h3 class="entry-title">NHS Occupational Maternity Leave &amp; Pay (Schedule 24 / NHS Scheme)</h3>
+          <p class="para-sm">
+            To qualify for <strong>Occupational Maternity Pay (OMP)</strong>, a
+            consultant must have <strong>12 months of continuous NHS service</strong>
+            (across one or more NHS employers) by the start of the 11th week
+            before the Expected Week of Childbirth (EWC) and intend to return to
+            NHS work for at least three months. Leave extends up to 52 weeks:
+          </p>
+          <ul class="list mt-2">
+            <li><strong>Weeks 1–8:</strong> full pay (inclusive of Statutory Maternity Pay [SMP] or Maternity Allowance [MA]).</li>
+            <li><strong>Weeks 9–26:</strong> half pay plus SMP/MA (capped at normal full pay; Trusts can normally spread occupational pay evenly on request).</li>
+            <li><strong>Weeks 27–39:</strong> SMP or MA only (where eligible).</li>
+            <li><strong>Weeks 40–52:</strong> unpaid maternity leave.</li>
+          </ul>
+          <p class="para-sm mt-2">
+            Pay is calculated from average weekly earnings across the 8 weeks up
+            to and including the 15th week before the EWC. Annual leave and bank
+            holidays continue to accrue throughout maternity leave, up to
+            <strong>10 Keeping in Touch (KIT) days</strong> may be worked by
+            agreement without ending leave, and you hold the right to return to
+            the same post after Ordinary Maternity Leave (first 26 weeks) or a
+            suitable equivalent role after Additional Maternity Leave.
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Radiation Safety in Pregnancy (IRR17 — Radiology-Specific)</h3>
+          <p class="para-sm">
+            Once a radiologist notifies their Trust of pregnancy in writing, the
+            employer owes a statutory duty under the <em>Ionising Radiations
+            Regulations 2017 (IRR17)</em> (see <a href="/radiology-legislation" class="underline underline-offset-4">Radiology Legislation</a>)
+            to review and update the individual radiation risk assessment with
+            the Radiation Protection Adviser (RPA):
+          </p>
+          <ul class="list mt-2">
+            <li><strong>1 mSv foetal dose limit:</strong> working conditions must restrict the equivalent dose to the abdomen/foetus to <strong>1 mSv</strong> for the remainder of the pregnancy.</li>
+            <li><strong>Job plan reallocation on full pay:</strong> interventional, fluoroscopy, and nuclear medicine sessions carrying higher exposure risk must be temporarily adjusted—reallocating you to non-radiation duties (diagnostic reporting, MDTs, audit, teaching) without loss of pay or detriment.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Paternity, Shared Parental, Adoption &amp; Unpaid Parental Leave</h3>
+          <ul class="list">
+            <li><strong>NHS Occupational Paternity / Maternity Support Leave:</strong> 2 weeks' full pay (inclusive of SPP) with 12 months' continuous NHS service; statutory paternity leave may be taken as a single 2-week block or two separate 1-week blocks within 52 weeks of birth (with day-one statutory paternity and unpaid parental leave rights phased in under the <em>Employment Rights Act 2025</em>).</li>
+            <li><strong>Shared Parental Leave (SPL) &amp; Adoption Leave:</strong> eligible parents can share up to 50 weeks of leave and 37 weeks of statutory pay (plus up to <strong>20 SPLIT days</strong>); primary adopters receive NHS occupational adoption leave and pay mirroring maternity entitlements.</li>
+            <li><strong>Unpaid Parental Leave &amp; Carer's Leave:</strong> up to 18 weeks' unpaid parental leave per child (up to age 18), alongside a day-one statutory right to up to 1 week's unpaid <strong>Carer's Leave</strong> per 12 months under the <em>Carer's Leave Act 2023</em>.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Neonatal Care Leave &amp; Pay (from 6 April 2025)</h3>
+          <p class="para-sm">
+            Under the <em>Neonatal Care (Leave and Pay) Act 2023</em>, if a
+            newborn is admitted to neonatal care within the first 28 days of life
+            for a continuous period of <strong>7 full days or more</strong>,
+            parents have a <strong>day-one right</strong> to up to <strong>12
+            weeks</strong> of Neonatal Care Leave (1 week per 7 days spent in
+            care), taken <strong>in addition to</strong> maternity, paternity, or
+            adoption leave (with Statutory Neonatal Care Pay subject to service
+            and earnings criteria).
+          </p>
+        </div>
+
+        <div class="entry">
+          <h3 class="entry-title">Extended Redundancy Protection &amp; Flexible / LTFT Return</h3>
+          <ul class="list">
+            <li><strong>18-month redundancy protection:</strong> under the <em>Protection from Redundancy (Pregnancy and Family Leave) Act 2023</em>, priority entitlement to suitable alternative employment runs from written notification of pregnancy until <strong>18 months</strong> after the child's birth or adoption placement (and also protects qualifying Shared Parental Leave takers).</li>
+            <li><strong>Flexible working &amp; LTFT job planning:</strong> employees hold a day-one statutory right to make up to two flexible working requests in any 12-month period, with a 2-month decision window and mandatory consultation before any refusal—frequently used to agree Less Than Full Time (LTFT) PA reductions, compressed weeks, or adjusted on-call arrangements on return.</li>
+          </ul>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <!-- PART IV: PRACTICAL PROTECTIONS -->
+  <div class="part-bg" style="--accent: #5a8a6e;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part IV
+        <span class="part-mark-label-sub">Practice</span>
+      </span>
+    </div>
+
+    <Section
+      id="practical-protections"
+      index="04"
+      eyebrow="Part IV"
+      title="Practical Steps &amp; Tribunal Time Limits"
+      lead="Protecting your position early if concerns arise."
+    >
+      <ul class="list">
+        <li><strong>Engage BMA and MDO immediately:</strong> contact your medical defence organisation and BMA employment adviser before attending any formal investigatory meeting or signing an agreed restriction of practice.</li>
+        <li><strong>Keep REALM / discrepancy learning separate:</strong> routine radiological discrepancies reviewed in departmental learning meetings (REALM) are educational quality-improvement tools—not admissions of negligence or misconduct (see <a href="/medicolegal-fundamentals" class="underline underline-offset-4">Medicolegal Fundamentals</a>).</li>
+        <li><strong>Preserve contemporaneous records:</strong> save emails, job plan diaries, safety escalations, and meeting notes securely (respecting patient confidentiality and Trust data rules—never forward patient-identifiable data to personal accounts).</li>
+        <li><strong>Watch strict tribunal deadlines:</strong> Employment Tribunal claims generally expire <strong>three months minus one day</strong> from the dismissal or discriminatory/detrimental act, subject to mandatory ACAS Early Conciliation. Internal MHPS appeals do not automatically extend statutory tribunal limitation dates.</li>
+      </ul>
+    </Section>
+  </div>
+
+  <!-- PART V: FAQS -->
+  <div class="part-bg" style="--accent: #6b8fa1;">
+    <span class="part-accent"></span>
+
+    <div class="part-mark">
+      <span class="part-mark-dot"></span>
+      <span class="part-mark-label">
+        Part V
+        <span class="part-mark-label-sub">FAQs</span>
+      </span>
+    </div>
+
+    <Section
+      id="faqs"
+      index="05"
+      eyebrow="Reference"
+      title="Common Questions"
+    >
+      <div class="entry-list">
+        {
+          faqs.map((item) => (
+            <div class="entry">
+              <h3 class="entry-title">{item.q}</h3>
+              <p class="para-sm">{item.a}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <Callout tone="caution" title="Scope &amp; disclaimer">
+        <p class="para-sm">
+          MHPS applies to NHS Trusts in England; separate frameworks apply in
+          Scotland, Wales, and Northern Ireland. This overview is for educational
+          reference only and is not legal advice.
+        </p>
+      </Callout>
+
+      <nav aria-label="In this section" class="mt-8 divider-strong pt-4 text-sm">
+        <p class="meta-label mb-2">In this section</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/nhs-employment" class="underline underline-offset-4">NHS Employment hub</a>
+          <a href="/nhs-employment/consultant-interviews" class="underline underline-offset-4">Consultant interviews (AAC)</a>
+          <a href="/nhs-employment/job-planning" class="underline underline-offset-4">Job planning &amp; appeals</a>
+          <a href="/nhs-employment/teleradiology" class="underline underline-offset-4">Working in teleradiology</a>
+        </div>
+      </nav>
+    </Section>
+  </div>
+</BaseLayout>

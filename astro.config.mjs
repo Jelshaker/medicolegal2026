@@ -9,8 +9,24 @@ import tailwindcss from "@tailwindcss/vite";
 // URLs, the XML sitemap and — via `src/pages/robots.txt.ts` — robots.txt, so all
 // four can never disagree. Set PUBLIC_SITE_URL in `.env` (or as a build
 // environment variable); `src/consts.ts` → SITE_URL reads the same value.
+const FALLBACK_SITE = "https://radiologylaw.com";
+
+function normaliseSiteUrl(rawValue) {
+	const cleaned = (rawValue ?? "").trim().replace(/^['"]+|['"]+$/g, "");
+	if (!cleaned) return FALLBACK_SITE;
+	const withScheme = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+	const candidate = withScheme.replace(/\/+$/, "");
+	try {
+		new URL(candidate);
+		return candidate;
+	} catch {
+		console.warn(`[astro.config] Invalid PUBLIC_SITE_URL "${cleaned}", falling back to ${FALLBACK_SITE}`);
+		return FALLBACK_SITE;
+	}
+}
+
 const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "");
-const site = (env.PUBLIC_SITE_URL || "https://radiologylaw.com").replace(/\/+$/, "");
+const site = normaliseSiteUrl(env.PUBLIC_SITE_URL ?? process.env.PUBLIC_SITE_URL);
 
 // https://astro.build/config
 export default defineConfig({

@@ -16,9 +16,22 @@ export const SITE_BRAND_SUBTITLE = "Radiology & medicolegal law";
 // what `<link rel="canonical">`, the XML sitemap and robots.txt are built from;
 // this fallback exists only so the site still renders a sane absolute URL when
 // the variable is missing.
-export const SITE_URL = (
-	import.meta.env.PUBLIC_SITE_URL?.trim() || "https://radiologylaw.com"
-).replace(/\/+$/, "");
+const FALLBACK_SITE_URL = "https://radiologylaw.com";
+
+function normaliseSiteUrl(rawValue?: string): string {
+	const cleaned = (rawValue ?? "").trim().replace(/^['"]+|['"]+$/g, "");
+	if (!cleaned) return FALLBACK_SITE_URL;
+	const withScheme = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+	const candidate = withScheme.replace(/\/+$/, "");
+	try {
+		new URL(candidate);
+		return candidate;
+	} catch {
+		return FALLBACK_SITE_URL;
+	}
+}
+
+export const SITE_URL = normaliseSiteUrl(import.meta.env.PUBLIC_SITE_URL);
 
 // Default social preview image (1200×630), used when a page does not supply its
 // own. Served from `public/images`, so it is referenced by path on the site.
